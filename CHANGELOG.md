@@ -1,5 +1,17 @@
 # 更新记录
 
+## v0.1.0rc18（2026-12-04）
+
+### 修复
+
+- **云端会话采集在 Trae / Trae CN 下全部失败（HTTP 400）**：`trae_api.call` 支持按版本选域名后，适配器仍按旧的位置参数传 `base`，实际请求 URL 被拼成 `…/api/remote/v1https://trae-api-cn…`，两端每轮都返回 400，`cloud_sessions` 连续失败。现改为 `call(path, token, user_id, base=…)`。
+- **新版 Trae 登录态解不出来**：解密后的明文头部是随机二进制噪声，可能夹带 `{`，旧的 `find("{")` 会从噪声里的花括号开始解析并失败（本机国际版因此取不到 token）。现在逐个 `{` 位置尝试，直到解出合法 JSON 对象。
+- **Trae CN 的记忆文件未采集**：`trae_memory` 此前只读 `~/.trae/memory`，切到 CN 版后新记忆等于不采集。现在同时读取 `~/.trae/memory` 与 `~/.trae-cn/memory`，两边并存互不影响。
+
+### 说明
+
+- 版本号 `0.1.0rc18` 对应 `v0.1.0-pre.18`。
+
 ## v0.1.0rc16（2026-11-12）
 
 ### 改进
