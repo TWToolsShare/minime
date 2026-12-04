@@ -17,7 +17,7 @@ The decisions you made, the pitfalls you hit, and the conventions you set in Tra
 - **Traceable answers**: every answer cites its sources and links back to the original session or file
 - **Gets better with use**: mark answers as useful or irrelevant and retrieval ranking adjusts
 
-Current version: `v0.1.0-pre.9`. Supports macOS, Windows, and Linux.
+Current version: `v0.1.0-pre.20`. Supports macOS, Windows, and Linux.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/TWToolsShare/minime/main/docs/panel.png" alt="minime panel: knowledge browser" width="900">
@@ -221,7 +221,7 @@ minime mcp --http --port 8791
 # client URL: http://<host>:8791/mcp
 ```
 
-Once connected, you can say things like "use minime to look up how I handled this before". There are 18 tools; the four most used are:
+Once connected, you can say things like "use minime to look up how I handled this before". There are 20 tools; the four most used are:
 
 | Tool | Purpose |
 |---|---|
@@ -229,6 +229,8 @@ Once connected, you can say things like "use minime to look up how I handled thi
 | `minime_recall` | Search knowledge |
 | `minime_chat` | Multi-turn Q&A |
 | `minime_troubleshoot` | Look up troubleshooting experience |
+
+To expose a narrower surface, start with `--tools=read|write|admin` or pass a comma-separated whitelist through `MINIME_MCP_TOOLS`. `minime_decide` supports `compact=true`, `debug=true`, and `auto_feedback=false`; when it returns `insufficient_evidence`, retrieved-but-insufficient candidates are under `considered` rather than `cited`.
 
 ---
 

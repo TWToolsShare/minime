@@ -13,6 +13,7 @@
     "max_atoms_per_run": 12,
     "batch_size": 4,
     "temperature": 0.2,
+    "seed": null,
     "prompt_lang": "zh",
     "summary_threshold": 1200,
     "summary_max_per_run": 100
@@ -21,7 +22,9 @@
     "_note": "llm=大模型作答（检索同时启用向量，默认）；rules=关键词规则作答（不调用模型、检索只用关键词）",
     "mode": "llm",
     "decide_min_score": 0.55,
-    "decide_cache_ttl_s": 600
+    "decide_timeout_s": 30,
+    "decide_cache_ttl_s": 600,
+    "judge_order": ["llm", "rules"]
   },
   "embedding": {
     "_note": "向量检索：开启后检索叠加语义召回（关键词没命中也能找到），并归档与工作主题无关的知识；接口不可达时自动降级为关键词检索",

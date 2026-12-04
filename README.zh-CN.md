@@ -17,7 +17,7 @@
 - **有据可查**：每条回答都标注来源，能回到具体会话与文件
 - **越用越准**：你标记「有用 / 不相关」，检索排序会跟着调整
 
-当前版本 `v0.1.0-pre.9`，支持 macOS / Windows / Linux。
+当前版本 `v0.1.0-pre.20`，支持 macOS / Windows / Linux。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/TWToolsShare/minime/main/docs/panel.png" alt="minime 面板：知识浏览" width="900">
@@ -221,7 +221,7 @@ minime mcp --http --port 8791
 # 客户端填 http://<主机>:8791/mcp
 ```
 
-接上之后可以直接说「用 minime 查一下我以前怎么处理这个问题的」。共 18 个工具，最常用的四个：
+接上之后可以直接说「用 minime 查一下我以前怎么处理这个问题的」。共 20 个工具，最常用的四个：
 
 | 工具 | 用途 |
 |---|---|
@@ -229,6 +229,8 @@ minime mcp --http --port 8791
 | `minime_recall` | 检索知识 |
 | `minime_chat` | 多轮问答 |
 | `minime_troubleshoot` | 查排障经验 |
+
+需要收窄工具面时，用 `--tools=read|write|admin` 启动，或通过 `MINIME_MCP_TOOLS` 传逗号白名单。`minime_decide` 支持 `compact=true`、`debug=true`、`auto_feedback=false`；返回 `insufficient_evidence` 时，检索到但不足以作答的候选放在 `considered`，不再放在 `cited`。
 
 ---
 

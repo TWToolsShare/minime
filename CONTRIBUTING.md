@@ -26,11 +26,13 @@ export MINIME_HOME="$(mktemp -d)"
 ## 跑测试
 
 ```bash
-.venv/bin/python tests/smoke.py    # 使用临时数据目录，不碰本机知识库
+.venv/bin/python tests/smoke.py                 # 使用临时数据目录，不碰本机知识库
+.venv/bin/python tests/regression_rc20.py       # MCP 契约、project 归一与锁容错回归
+.venv/bin/python tests/eval_judge.py --backends rules --repeat 2   # 判定链 golden
 .venv/bin/python run/minime.py doctor
 ```
 
-CI 会在 macOS、Windows、Linux 上跑同一套冒烟。提交前至少本地跑一遍 `tests/smoke.py`。
+CI 会在 macOS、Windows、Linux 上跑同一套冒烟。提交前至少本地跑一遍 `tests/smoke.py`；改 MCP / 检索 / 判定链时再跑 `regression_rc20.py` 与 `eval_judge.py`。
 
 ## 代码结构
 
@@ -41,6 +43,8 @@ web/            Web 面板（server.py + index.html）
 mcp_server/     MCP 服务
 run/            命令行入口
 tests/smoke.py  CI 冒烟
+tests/regression_rc20.py  MCP 契约与检索回归
+tests/eval_judge.py       判定链 golden 评测
 ```
 
 ## 新增数据源
