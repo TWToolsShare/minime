@@ -294,6 +294,35 @@ def check_web(r, cfg):
         r.add("web", True, f"端口 {port} 未运行（需要时 ./run/minime.sh web）")
 
 
+def check_project_labels(r):
+    """project 标签卫生：文件名/文档标题混进 project 会让跨项目检索变噪声。"""
+    if not _kb_ready():
+        return r.add("project.labels", False, "知识库未初始化", "先跑：minime setup")
+    try:
+        import retrieval as R  # noqa: PLC0415
+        conn = R.connect()
+        rows = conn.execute(
+            "SELECT f.value, COUNT(DISTINCT af.atom_id) n FROM facet f"
+            " LEFT JOIN atom_facet af ON af.facet_id=f.facet_id"
+            " WHERE f.dim='project' GROUP BY f.value").fetchall()
+        alias_set = set()
+        for row in conn.execute(
+                "SELECT aliases FROM facet WHERE dim='project' AND aliases IS NOT NULL"):
+            alias_set.update(x.strip() for x in (row["aliases"] or "").split(",")
+                             if x.strip())
+        bad = [x for x in rows
+               if x["value"] not in alias_set
+               and ("." in x["value"] or "\\" in x["value"]
+                    or len(x["value"]) > 40)]
+        sample = ", ".join(f"{x['value']}({x['n']})" for x in bad[:5])
+        r.add("project.labels", not bad,
+              f"{len(rows)} 个 project 取值 · 可疑 {len(bad)}"
+              + (f"：{sample}" if sample else ""),
+              "" if not bad else "跑 minime project audit 查看，必要时 project merge 合并")
+    except Exception as e:  # noqa: BLE001
+        r.add("project.labels", False, f"{type(e).__name__}: {e}")
+
+
 def run():
     r = Result()
     cfg = check_config(r)
@@ -307,6 +336,7 @@ def run():
     check_mcp(r)
     check_writer_mode(r)
     check_packs(r)
+    check_project_labels(r)
     check_schedule(r, cfg)
     check_web(r, cfg)
     return r.report()

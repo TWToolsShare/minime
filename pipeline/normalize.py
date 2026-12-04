@@ -70,8 +70,17 @@ def fingerprint(kind: str, title: str) -> str:
 
 
 # ---------------------------------------------------------------- facet 工具
+def _esc_like(v: str) -> str:
+    """转义 LIKE 通配符，项目名里的 _ 不能当任意字符。"""
+    return v.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def facet_id(dim: str, value: str) -> str:
-    return f"{dim}:{value.strip().lower().replace(' ', '-')}"
+    v = value.strip().lower().replace(' ', '-')
+    if dim == "project":
+        # 项目名里 / 与 _ 常被混用（weave/spark、weave_spark），统一成 -
+        v = re.sub(r"[/_]+", "-", v)
+    return f"{dim}:{v}"
 
 
 TECH_ALIASES = {
@@ -151,11 +160,32 @@ class Writer:
         return self._target(table)
 
     def put_facet(self, dim, value, parent=None):
-        fid = facet_id(dim, value)
+        raw = (value or "").strip()
+        fid = facet_id(dim, raw)
+        if dim == "project" and raw:
+            # 已登记过的别名 -> 复用主名，避免同一项目两种写法各建一条 facet
+            hit = self.c.execute(
+                f"SELECT facet_id FROM {self.T('facet')} WHERE dim='project'"
+                " AND (','||COALESCE(aliases,'')||',') LIKE ? ESCAPE '\\'",
+                (f"%,{_esc_like(raw)},%",)).fetchone()
+            if hit:
+                fid = hit[0]
         self.c.execute(
             f"INSERT OR IGNORE INTO {self.T('facet')}(facet_id,dim,value,parent)"
             " VALUES (?,?,?,?)",
-            (fid, dim, value, parent))
+            (fid, dim, raw, parent))
+        if dim == "project" and raw:
+            row = self.c.execute(
+                f"SELECT value,aliases FROM {self.T('facet')} WHERE facet_id=?",
+                (fid,)).fetchone()
+            canonical = (row[0] if row else raw) or raw
+            if raw.lower() != canonical.lower():
+                aliases = [a for a in ((row[1] if row else "") or "").split(",") if a]
+                if raw not in aliases:
+                    aliases.append(raw)
+                    self.c.execute(
+                        f"UPDATE {self.T('facet')} SET aliases=? WHERE facet_id=?",
+                        (",".join(aliases), fid))
         return fid
 
     def add_atom(self, *, kind, title, body, summary=None, scope=None,

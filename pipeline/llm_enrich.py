@@ -143,13 +143,13 @@ def parse_json_block(text):
     return None
 
 
-def health(cfg):
+def health(cfg, timeout=8):
     """探测本地模型是否可用。"""
     try:
         url = cfg["llm"]["base_url"].rstrip("/") + "/models"
         req = urllib.request.Request(url, headers={
             "Authorization": f"Bearer {cfg['llm'].get('api_key') or 'none'}"})
-        with urllib.request.urlopen(req, timeout=8) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode())
         ids = [m.get("id") for m in data.get("data", [])]
         return {"ok": True, "models": ids, "using": cfg["llm"]["model"]}

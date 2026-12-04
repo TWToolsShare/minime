@@ -21,6 +21,7 @@
   diag              导出脱敏诊断包（排障用，可发给他人）
   restore           从持久层重建知识库（误删/清空后恢复）
   pack              数据源包：export / import / inspect
+  project           标签治理：merge / audit
   install           安装/重装定时任务（首次运行会自动安装）
   uninstall         移除定时任务（保留数据）
 """
@@ -64,6 +65,8 @@ USAGE = """minime — 个人知识库 / 决策分身
   minime diag              导出诊断包
   minime restore           从持久层重建知识库
   minime pack <export|import|inspect> ...   数据源包
+  minime project merge --from A --to B [--dry-run]   合并 project 标签
+  minime project audit      盘点可疑 project 取值
   minime migrate --from <旧目录> [--merge]  把旧代码目录里的 store/config.json 搬到数据目录
   minime link               注册 minime 命令到 PATH
   minime install            安装/重装定时任务（首次运行会自动安装）
@@ -687,6 +690,115 @@ def cmd_migrate(argv):
     return 0
 
 
+def cmd_project(argv):
+    """project 标签治理：merge 合并别名 / audit 盘点可疑项目名。"""
+    import argparse  # noqa: PLC0415
+    import sqlite3  # noqa: PLC0415
+
+    p = argparse.ArgumentParser(prog="minime project")
+    sub = p.add_subparsers(dest="action", required=True)
+    m = sub.add_parser("merge", help="把 --from 合并到 --to")
+    m.add_argument("--from", dest="src", required=True)
+    m.add_argument("--to", dest="dst", required=True)
+    m.add_argument("--dry-run", action="store_true", help="只报影响面，不改库")
+    a2 = sub.add_parser("audit", help="盘点 project 取值，标出疑似文件名/文档标题")
+    a2.add_argument("--limit", type=int, default=20)
+    a = p.parse_args(argv)
+
+    from normalize import facet_id  # noqa: PLC0415
+    conn = paths.db_connect(paths.KB, row_factory=sqlite3.Row)
+    try:
+        if a.action == "audit":
+            rows = conn.execute(
+                "SELECT f.value, COUNT(DISTINCT af.atom_id) n FROM facet f"
+                " LEFT JOIN atom_facet af ON af.facet_id=f.facet_id"
+                " WHERE f.dim='project' GROUP BY f.value ORDER BY n DESC").fetchall()
+            alias_set = set()
+            for r in conn.execute(
+                    "SELECT aliases FROM facet WHERE dim='project' AND aliases IS NOT NULL"):
+                alias_set.update(x.strip() for x in (r["aliases"] or "").split(",")
+                                 if x.strip())
+            suspicious = [r for r in rows
+                          if r["value"] not in alias_set
+                          and ("." in r["value"] or "\\" in r["value"]
+                               or len(r["value"]) > 40)]
+            out = {"total": len(rows), "suspicious": len(suspicious),
+                   "values": [{"value": r["value"], "atoms": r["n"]}
+                              for r in rows[:a.limit]],
+                   "suspicious_values": [{"value": r["value"], "atoms": r["n"]}
+                                         for r in suspicious[:a.limit]]}
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+            return 0
+
+        src, dst = facet_id("project", a.src), facet_id("project", a.dst)
+        # 历史数据可能还保留 weave/spark 这种未归一 facet_id，按 value 再兜一次
+        row = conn.execute("SELECT facet_id FROM facet WHERE dim='project' AND value=?",
+                           (a.src.strip(),)).fetchone()
+        if row:
+            src = row[0]
+        row = conn.execute("SELECT facet_id FROM facet WHERE dim='project' AND value=?",
+                           (a.dst.strip(),)).fetchone()
+        if row:
+            dst = row[0]
+        if src == dst:
+            print("源和目标已经是同一个 project，无需合并", file=sys.stderr)
+            return 1
+        n_atoms = conn.execute(
+            "SELECT COUNT(DISTINCT atom_id) FROM atom_facet WHERE facet_id=?",
+            (src,)).fetchone()[0]
+        n_links = conn.execute("SELECT COUNT(*) FROM atom_facet WHERE facet_id=?",
+                               (src,)).fetchone()[0]
+        src_row = conn.execute("SELECT value,aliases FROM facet WHERE facet_id=?",
+                               (src,)).fetchone()
+        dst_row = conn.execute("SELECT value,aliases FROM facet WHERE facet_id=?",
+                               (dst,)).fetchone()
+        report = {"from": src, "to": dst, "atoms": n_atoms, "links": n_links,
+                  "dry_run": bool(a.dry_run), "merged": False}
+        if not src_row:
+            report["note"] = "源 project 不存在，未做改动"
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+        if a.dry_run:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+
+        now = int(time.time())
+        aliases = []
+        for row in (dst_row, src_row):
+            for x in ((row["aliases"] if row else "") or "").split(","):
+                if x and x not in aliases:
+                    aliases.append(x)
+        for x in ((src_row["value"] if src_row else ""),
+                  (dst_row["value"] if dst_row else "")):
+            if x and x not in aliases:
+                aliases.append(x)
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            if not dst_row:
+                conn.execute(
+                    "INSERT OR IGNORE INTO facet(facet_id,dim,value) VALUES (?,?,?)",
+                    (dst, "project", a.dst))
+            conn.execute(
+                "INSERT OR IGNORE INTO atom_facet(atom_id,facet_id,weight,confidence,origin)"
+                " SELECT atom_id,?,weight,confidence,origin FROM atom_facet WHERE facet_id=?",
+                (dst, src))
+            conn.execute("DELETE FROM atom_facet WHERE facet_id=?", (src,))
+            conn.execute("UPDATE facet SET aliases=? WHERE facet_id=?",
+                         (",".join(aliases), dst))
+            conn.execute("DELETE FROM facet WHERE facet_id=?", (src,))
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        report["merged"] = True
+        report["aliases"] = aliases
+        report["at"] = now
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+    finally:
+        conn.close()
+
+
 def cmd_diag():
     """导出诊断包：状态 + 配置（脱敏）+ 最近日志，便于排障与反馈。"""
     import zipfile  # noqa: PLC0415
@@ -1122,6 +1234,8 @@ def main():
         return cmd_web(rest)
     if cmd == "mcp":
         return _run("mcp_server/server.py", *rest)
+    if cmd == "project":
+        return cmd_project(rest)
     if cmd == "watch":
         return _run("run/autocollect.py", *rest)
     if cmd == "logs":

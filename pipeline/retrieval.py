@@ -68,6 +68,10 @@ class FilterError(ValueError):
     pass
 
 
+def _like_escape(v):
+    return v.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def compile_filter(node) -> tuple[str, list]:
     """把 {"any"/"all"/"not"/"facet"} 树编译成 SQL 条件。
 
@@ -110,12 +114,22 @@ def compile_filter(node) -> tuple[str, list]:
         if not values:
             return "0", []
         ph = ",".join("?" * len(values))
+        # 别名列也参与匹配：项目名历史写法（weave/spark）合并后仍能按旧写法召回。
         # 用 IN 子查询而不是相关 EXISTS：SQLite 会给 IN 建临时 bloom 过滤，
         # 从 facet 侧倒查命中的 atom，再与主查询求交，避免每个 atom 都做一次子查询。
+        alias_ph = " OR ".join(
+            ["(','||COALESCE(f.aliases,'')||',') LIKE ? ESCAPE '\\'"] * len(values))
         cond = (f"a.atom_id IN (SELECT af.atom_id FROM atom_facet af"
                 f" JOIN facet f ON f.facet_id=af.facet_id"
-                f" WHERE f.dim=? AND f.value IN ({ph}))")
-        return cond, [dim, *values]
+                f" WHERE f.dim=? AND (f.value IN ({ph}) OR {alias_ph}))")
+        aliases = [f"%,{_like_escape(v)},%" for v in values]
+        return cond, [dim, *values, *aliases]
+    if key == "scope":
+        values = val.get("in") or ([val["eq"]] if "eq" in val else [])
+        if not values:
+            return "0", []
+        ph = ",".join("?" * len(values))
+        return f"COALESCE(a.scope,'') IN ({ph})", list(values)
     if key == "sensitivity":
         values = val.get("in") or ([val["eq"]] if "eq" in val else [])
         if not values:

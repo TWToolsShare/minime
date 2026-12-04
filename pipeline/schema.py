@@ -304,6 +304,15 @@ MIGRATIONS = (
     )),
     ("0006_fts_contentless", (_fts_contentless,)),
     ("0007_blob_vectors", (_blob_vectors,)),
+    ("0008_usage_pending", (
+        """CREATE TABLE IF NOT EXISTS usage_pending(
+             token TEXT PRIMARY KEY,
+             atom_ids TEXT NOT NULL,
+             event TEXT NOT NULL,
+             query TEXT,
+             surface TEXT,
+             created_at INTEGER NOT NULL)""",
+    )),
 )
 
 

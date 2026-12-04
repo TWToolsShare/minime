@@ -28,6 +28,23 @@ DEFAULTS = {
         "decide_min_score": 0.55,
         # 同一问题 + 同一批证据的模型结论缓存秒数（0=不缓存）；只影响 llm 模式
         "decide_cache_ttl_s": 600,
+        # 单次 decide 的模型判定时限（秒）；超时即退回规则，避免 Agent 等 120s
+        "decide_timeout_s": 30,
+        # 判定后端顺序：jev | llm | rules；到达 rules 即走本地阈值
+        "judge_order": ["llm", "rules"],
+        # 单后端连续失败次数与熔断冷却（秒）
+        "breaker_failures": 3,
+        "breaker_cooldown_s": 300,
+    },
+    "jev": {
+        # 云端结构化决策模型：默认关闭，开启前确认数据外发范围
+        "enabled": False,
+        "base_url": "",
+        "api_key_env": "MINIME_JEV_API_KEY",
+        "model": "jev-latest",
+        "timeout_ms": 800,
+        "allowed_scopes": ["global"],
+        "redact": True,
     },
     "memory_sync": {
         "enabled": False, "direction": "minime_to_bank", "bank": "case-analysis",
