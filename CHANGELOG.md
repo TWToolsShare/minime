@@ -1,5 +1,32 @@
 # 更新记录
 
+## v0.1.0rc19（2026-12-04）
+
+### 新增
+
+- **MCP 面向 Agent 决策代答的契约**：`minime_decide` 增加 `scope_mode`（project / project_then_global / all）与每条证据的 `applicability`；`compact=true` 只返回判断、引用与不确定性，单次响应从数 KB 降到 300B 级。
+- **反馈与检索解耦**：`auto_feedback=false` 时不再自动记 `cited`，返回 `usage_token`；新增 `minime_settle` 按 accepted / rejected / corrected 结算，支持 `surface` 区分入口。
+- **健康检查与工具分组**：新增 `minime_health`（kb / llm / embedding / 采集延迟 / 判定链状态）；`minime mcp --tools=read|write|admin|all` 或 `MINIME_MCP_TOOLS` 白名单，只读接入不再暴露写/管理工具；`answer.judge_order=[]` 时不注册代答工具。
+- **判定链 `pipeline/judge.py`**：rules / llm / jev 顺序降级，每档独立超时与熔断；Jev 默认关闭，外发前脱敏且只发 scope 白名单内的证据。
+- **project 标签治理**：写入归一 `/`、`_`、空格，读取展开别名；新增 `minime project merge`（默认 dry-run）与 `minime project audit`。
+- **证据新鲜度**：evidence 增加 `source_age_days`、`last_confirmed_at`，顶层增加 `decision_confidence`。
+- **评测入口**：`tests/eval_judge.py` + 30 条自包含 golden 用例，输出判定准确率、引用召回、误拒率、延迟分位与概率分桶校准。
+
+### 修复
+
+- **`minime_remember` 写入不落库**：使用重建模式 `Writer`，数据写进临时表且未 `swap_in`，函数返回 atom_id 但知识库没有记录。改为增量写入。
+- **新知识检索不可见**：写入后未加入默认知识集，资源包过滤开启时被 `visible_sql` 滤掉。现在写入即归属默认知识集并刷新计数。
+
+### 变更
+
+- `minime mcp --http` 默认端口改为 8791（与 README 一致），Web 面板仍为 8765；绑定失败给出可执行提示。
+- `decide` 的 LLM 判定时限改为 `answer.decide_timeout_s`（默认 30s），不再硬编码 120s。
+- `minime_remember` 支持 `confirmed_by` / `source_session`：user 默认 trust_tier=1、veracity=0.95，agent 为 2 / 0.8。
+
+### 说明
+
+- 版本号 `0.1.0rc19` 对应 `v0.1.0-pre.19`。
+
 ## v0.1.0rc18（2026-12-04）
 
 ### 修复
