@@ -52,7 +52,7 @@ class CloudAdapter(SourceAdapter):
             base = trae_api.base_for(info)
             region = "cn" if "trae-api-cn" in base or "trae.cn" in (info.get("host") or "") else "intl"
             try:
-                st, body = trae_api.call(base, "/chat_sessions", tok, uid)
+                st, body = trae_api.call("/chat_sessions", tok, uid, base=base)
                 if st != 200:
                     errors.append(f"{region}: HTTP {st}")
                     continue
@@ -60,7 +60,8 @@ class CloudAdapter(SourceAdapter):
                 got = 0
                 for s in sessions:
                     sid = s["chat_session_id"]
-                    st2, msgs = trae_api.call(base, f"/chat_sessions/{sid}/messages", tok, uid)
+                    st2, msgs = trae_api.call(
+                        f"/chat_sessions/{sid}/messages", tok, uid, base=base)
                     if st2 == 200:
                         put_raw(self.conn, self.kind, f"{region}:{sid}", msgs.encode())
                         got += 1

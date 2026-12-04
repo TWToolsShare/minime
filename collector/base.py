@@ -73,7 +73,10 @@ HISTORY_DIRS = [os.path.join(r, "User/History") for r in TRAE_ROOTS]
 SNAPSHOT = SNAPSHOT_DIRS[0] if SNAPSHOT_DIRS else os.path.join(TRAE, "ModularData/ai-agent/snapshot")
 WS_STORAGE = WS_STORAGE_DIRS[0] if WS_STORAGE_DIRS else os.path.join(TRAE, "User/workspaceStorage")
 HISTORY = HISTORY_DIRS[0] if HISTORY_DIRS else os.path.join(TRAE, "User/History")
-MEMORY = os.path.join(HOME, ".trae/memory")
+MEMORY_DIRS = [d for d in (os.path.join(HOME, ".trae/memory"),
+                           os.path.join(HOME, ".trae-cn/memory"))
+               if os.path.isdir(d)]
+MEMORY = MEMORY_DIRS[0] if MEMORY_DIRS else os.path.join(HOME, ".trae/memory")
 
 _REGISTRY = []
 

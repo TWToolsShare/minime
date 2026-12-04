@@ -81,11 +81,19 @@ def decrypt(blob: bytes) -> str:
 
 
 def decrypt_json(blob: bytes):
+    """明文头部是随机二进制噪声，里面可能混有 `{`：逐个位置试解析，取第一个合法 JSON 对象。"""
     text = decrypt(blob)
-    start = text.find("{")
-    if start < 0:
-        raise ValueError("no json payload")
-    return json.JSONDecoder().raw_decode(text[start:])[0]
+    dec = json.JSONDecoder()
+    for i, ch in enumerate(text):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = dec.raw_decode(text[i:])
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            return obj
+    raise ValueError("no json payload")
 
 
 def load_auth_info(storage_path=None):
