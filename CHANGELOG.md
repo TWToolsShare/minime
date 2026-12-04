@@ -1,5 +1,25 @@
 # 更新记录
 
+## v0.1.0rc20（未发布）
+
+### 破坏性变更
+
+- **`decide` 的 `insufficient_evidence` 不再返回 `cited`**：检索到但不足以作答的候选改放 `considered`；`answerable` 仍返回 `cited`。下游若依赖 insufficient 时的 `cited`，需改为读取 `considered` 或直接忽略。
+- **`minime project merge` 默认只预览**：不带参数不再改库，真正执行需显式 `--apply`；`--dry-run` 保留用于兼容，与 `--apply` 互斥。修复 rc19 实现与「默认 dry-run」说明不一致的回归。
+- **`--tools=read` 新增 `minime_settle`**：`settle` 只结算 `usage_event`、不改知识内容，归入 read 组以支持只读接入的反馈闭环；`write` 组不再包含它。
+
+### 修复
+
+- **后台流水线持锁时读工具失败**：`retrieved`/`cited` 等遥测写入改为 best-effort，锁冲突时回滚并继续返回检索/判定结果；`settle`/`remember` 遇到锁返回 `retryable=true` 的结构化错误，不再抛原始异常。
+- **project 限定召回被跨项目命中挤空**：FTS 候选查询先下推 state/知识集/kind/project 过滤，再做相关度裁剪；项目内召回更完整。代价是 rules 模式在 synthetic golden 上的误答增加（准确率 0.774→0.742），生产建议使用 `answer.mode=llm`，rules 仅作降级。
+- **`remember` 的 `scope` 未归一**：改用 `Writer.put_project` 返回的 canonical 项目名生成 `scope`；`project merge` 同步修正历史 `atom.scope` 并输出 `scopes_updated`。读侧 facet 过滤改用同一套 `facet_id` 归一，`weave-spark` / `weave/spark` / `weave_spark` 三种写法召回一致。
+
+### 新增
+
+- **判定调试与缓存指纹**：`decide(debug=true)` 返回 `judge_debug`（backend / raw / elapsed_ms / prompt_sha / temperature / cached）；`decide_cache` 的 key 加入提示词指纹与温度，配置变化后不再复用旧结论；`llm.seed` 可透传。
+- **health live 探活**：`minime_health(probe="live")` 真实探测 embedding（2s 超时），失败时 `ok=false`、`degraded=true`；默认 `probe="config"` 行为不变。
+- **回归入口**：`tests/regression_rc20.py` 覆盖 F1–F6；golden 增加 c31，`tests/eval_judge.py` 支持 `--repeat N` 查看 verdict 稳定性。
+
 ## v0.1.0rc19（2026-12-04）
 
 ### 新增

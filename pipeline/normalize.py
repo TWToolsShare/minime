@@ -188,6 +188,13 @@ class Writer:
                         (",".join(aliases), fid))
         return fid
 
+    def put_project(self, value):
+        """project 写入并返回 (facet_id, canonical_value)。别名命中时 canonical 取主名。"""
+        fid = self.put_facet("project", value)
+        row = self.c.execute(
+            f"SELECT value FROM {self.T('facet')} WHERE facet_id=?", (fid,)).fetchone()
+        return fid, ((row[0] if row else "") or (value or "").strip())
+
     def add_atom(self, *, kind, title, body, summary=None, scope=None,
                  confidence=0.6, veracity=0.6, importance=0.5, trust_tier=2,
                  raw_sha=None, source_kind=None, source_ref=None, excerpt=None,

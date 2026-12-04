@@ -18,7 +18,7 @@ import sqlite3
 import time
 import uuid
 
-from normalize import bigrams
+from normalize import bigrams, facet_id
 
 import config
 import embed
@@ -119,10 +119,19 @@ def compile_filter(node) -> tuple[str, list]:
         # 从 facet 侧倒查命中的 atom，再与主查询求交，避免每个 atom 都做一次子查询。
         alias_ph = " OR ".join(
             ["(','||COALESCE(f.aliases,'')||',') LIKE ? ESCAPE '\\'"] * len(values))
+        aliases = [f"%,{_like_escape(v)},%" for v in values]
+        if dim == "project":
+            # project 的 / _ 空格在写入时统一成 -，读侧必须走同一归一，
+            # 否则 weave/spark 查不到 weave-spark（facet_id 已带归一逻辑）。
+            norm = [facet_id(dim, v) for v in values]
+            nph = ",".join("?" * len(norm))
+            cond = (f"a.atom_id IN (SELECT af.atom_id FROM atom_facet af"
+                    f" JOIN facet f ON f.facet_id=af.facet_id"
+                    f" WHERE f.dim=? AND (f.facet_id IN ({nph}) OR {alias_ph}))")
+            return cond, [dim, *norm, *aliases]
         cond = (f"a.atom_id IN (SELECT af.atom_id FROM atom_facet af"
                 f" JOIN facet f ON f.facet_id=af.facet_id"
                 f" WHERE f.dim=? AND (f.value IN ({ph}) OR {alias_ph}))")
-        aliases = [f"%,{_like_escape(v)},%" for v in values]
         return cond, [dim, *values, *aliases]
     if key == "scope":
         values = val.get("in") or ([val["eq"]] if "eq" in val else [])
@@ -270,13 +279,17 @@ def _search_state(conn, state, query=None, filter_ast=None, kinds=None, limit=10
         match = " ".join(tokens)
         rows = []
         if tokens:
-            # 先 AND（精确），不足再 OR（宽松），再退化为 LIKE
+            # 先 AND（精确），不足再 OR（宽松），再退化为 LIKE。
+            # 过滤条件下推到 FTS 候选：先限定 state/知识集/kind/project，再做相对裁剪，
+            # 避免其他项目的高分命中把目标项目的证据挤出候选集。
+            base_where = " AND ".join(where)
             for expr in (" AND ".join(tokens), " OR ".join(tokens)):
                 try:
                     rows = conn.execute(
                         "SELECT a.atom_id AS atom_id, bm25(atom_fts) AS rank "
                         "FROM atom_fts JOIN atom a ON a.rowid = atom_fts.rowid "
-                        "WHERE atom_fts MATCH ? LIMIT 400", (expr,)).fetchall()
+                        f"WHERE atom_fts MATCH ? AND {base_where} "
+                        "ORDER BY rank LIMIT 400", (expr, *args)).fetchall()
                 except sqlite3.OperationalError:
                     rows = []
                 if rows:
@@ -340,12 +353,19 @@ def _search_state(conn, state, query=None, filter_ast=None, kinds=None, limit=10
     origin = packs.pack_of_atoms(conn, [r["atom_id"] for _s, _p, r in top])
     if log_usage and top:
         now = int(time.time())
-        conn.executemany(
-            "INSERT INTO usage_event(atom_id,event,surface,query,delta,created_at)"
-            " VALUES (?,?,?,?,?,?)",
-            [(r["atom_id"], "retrieved", "mcp", (query or "")[:200], 0, now)
-             for _s, _p, r in top])
-        conn.commit()
+        try:
+            conn.executemany(
+                "INSERT INTO usage_event(atom_id,event,surface,query,delta,created_at)"
+                " VALUES (?,?,?,?,?,?)",
+                [(r["atom_id"], "retrieved", "mcp", (query or "")[:200], 0, now)
+                 for _s, _p, r in top])
+            conn.commit()
+        except sqlite3.OperationalError as e:
+            # 遥测写入不该拖垮检索：仅锁冲突时丢弃本次 retrieved 记录
+            msg = str(e).lower()
+            if "locked" not in msg and "busy" not in msg:
+                raise
+            conn.rollback()
     return [{"score": round(s, 4), "breakdown": {k: round(v, 4) for k, v in p.items()},
              "packs": origin.get(r["atom_id"], []),
              "atom": dict(r)} for s, p, r in top]

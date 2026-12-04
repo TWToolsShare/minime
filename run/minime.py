@@ -700,10 +700,14 @@ def cmd_project(argv):
     m = sub.add_parser("merge", help="把 --from 合并到 --to")
     m.add_argument("--from", dest="src", required=True)
     m.add_argument("--to", dest="dst", required=True)
-    m.add_argument("--dry-run", action="store_true", help="只报影响面，不改库")
+    m.add_argument("--apply", action="store_true", help="真正落库（默认只预览）")
+    m.add_argument("--dry-run", action="store_true", help="只预览（默认行为，兼容旧脚本）")
     a2 = sub.add_parser("audit", help="盘点 project 取值，标出疑似文件名/文档标题")
     a2.add_argument("--limit", type=int, default=20)
     a = p.parse_args(argv)
+    if getattr(a, "apply", False) and getattr(a, "dry_run", False):
+        print("--dry-run 与 --apply 互斥", file=sys.stderr)
+        return 2
 
     from normalize import facet_id  # noqa: PLC0415
     conn = paths.db_connect(paths.KB, row_factory=sqlite3.Row)
@@ -752,13 +756,15 @@ def cmd_project(argv):
                                (src,)).fetchone()
         dst_row = conn.execute("SELECT value,aliases FROM facet WHERE facet_id=?",
                                (dst,)).fetchone()
+        apply = bool(getattr(a, "apply", False))
         report = {"from": src, "to": dst, "atoms": n_atoms, "links": n_links,
-                  "dry_run": bool(a.dry_run), "merged": False}
+                  "dry_run": not apply, "apply": apply, "merged": False}
         if not src_row:
             report["note"] = "源 project 不存在，未做改动"
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
-        if a.dry_run:
+        if not apply:
+            report["hint"] = "未改库；确认后加 --apply 执行"
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
 
@@ -772,6 +778,7 @@ def cmd_project(argv):
                   (dst_row["value"] if dst_row else "")):
             if x and x not in aliases:
                 aliases.append(x)
+        canonical = (dst_row["value"] if dst_row else a.dst.strip())
         conn.execute("BEGIN IMMEDIATE")
         try:
             if not dst_row:
@@ -786,12 +793,23 @@ def cmd_project(argv):
             conn.execute("UPDATE facet SET aliases=? WHERE facet_id=?",
                          (",".join(aliases), dst))
             conn.execute("DELETE FROM facet WHERE facet_id=?", (src,))
+            # 历史 scope 仍按原始写法落库，合并时一并归到 canonical 主名
+            scope_fixed = 0
+            names = {x for x in (aliases + [a.src.strip(), a.dst.strip(),
+                                            (src_row["value"] if src_row else "")])
+                     if x and x.lower() != canonical.lower()}
+            for name in names:
+                cur = conn.execute(
+                    "UPDATE atom SET scope=? WHERE scope=? COLLATE NOCASE",
+                    (f"project:{canonical}", f"project:{name}"))
+                scope_fixed += cur.rowcount
             conn.commit()
         except Exception:
             conn.rollback()
             raise
         report["merged"] = True
         report["aliases"] = aliases
+        report["scopes_updated"] = scope_fixed
         report["at"] = now
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0

@@ -6,6 +6,7 @@
   - 每个后端独立超时 + 连续失败熔断，避免外部依赖拖垮高频调用；
   - Jev 默认关闭，只在 jev.enabled=true 且证据 scope 命中 allowed_scopes 时外发。
 """
+import hashlib
 import json
 import os
 import re
@@ -24,6 +25,8 @@ class Judgement:
     confidence: float
     backend: str                 # llm | jev
     conflict: bool = False
+    raw: str | None = None       # 判定器原始返回（截断，供 debug=true 排查）
+    elapsed_ms: int | None = None
 
     def to_dict(self):
         return asdict(self)
@@ -98,6 +101,11 @@ def order(cfg):
     return ["llm", "rules"]
 
 
+def prompt_fingerprint():
+    """判定提示词的短指纹：进缓存 key，提示词改动后旧结论自动失效。"""
+    return hashlib.sha1(DECIDE_SYSTEM.encode("utf-8")).hexdigest()[:12]
+
+
 def _cite_nums(text, n):
     out = []
     for x in re.findall(r"\[(\d{1,2})\]", text or ""):
@@ -144,7 +152,7 @@ def _judge_llm(question, packed, cfg, timeout):
         return Judgement(
             verdict="answerable" if cited else "insufficient_evidence",
             used=[packed[i - 1]["atom_id"] for i in cited],
-            answer=reply, confidence=0.5, backend="llm")
+            answer=reply, confidence=0.5, backend="llm", raw=reply[:2000])
     cited = data.get("used")
     if not isinstance(cited, list):
         cited = _cite_nums(data.get("answer") or "", len(packed))
@@ -160,7 +168,8 @@ def _judge_llm(question, packed, cfg, timeout):
     return Judgement(verdict=verdict, used=used,
                      answer=(data.get("answer") or "").strip() or "（模型未给出结论）",
                      confidence=sum(picked[:3]) / len(picked[:3]),
-                     backend="llm", conflict=bool(data.get("conflict")))
+                     backend="llm", conflict=bool(data.get("conflict")),
+                     raw=reply[:2000])
 
 
 def _scope_allowed(scope, allowed):
@@ -205,6 +214,7 @@ def _judge_jev(question, packed, cfg, timeout):
                                  headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=min(timeout, float(jc.get("timeout_ms") or 800) / 1000)) as r:
         data = json.loads(r.read().decode())
+    raw_text = json.dumps(data, ensure_ascii=False)[:2000]
 
     def pick(*keys):
         cur = data
@@ -224,12 +234,12 @@ def _judge_jev(question, packed, cfg, timeout):
     if not value or prob < 0.5:
         return Judgement(verdict="insufficient_evidence", used=[], answer=None,
                          confidence=prob, backend="jev",
-                         conflict=bool(pick("needs_review") or False))
+                         conflict=bool(pick("needs_review") or False), raw=raw_text)
     used = [p["atom_id"] for p in evidence[:3]]
     return Judgement(verdict="answerable", used=used,
                      answer=evidence[0]["summary"] or evidence[0]["title"],
                      confidence=prob, backend="jev",
-                     conflict=bool(pick("needs_review") or False))
+                     conflict=bool(pick("needs_review") or False), raw=raw_text)
 
 
 _BACKENDS = {"llm": _judge_llm, "jev": _judge_jev}
@@ -246,7 +256,9 @@ def run(question, packed, cfg, timeout=30):
         if fn is None or _breaker_open(backend, cfg):
             continue
         try:
+            t0 = time.time()
             judged = fn(question, packed, cfg, timeout)
+            judged.elapsed_ms = int((time.time() - t0) * 1000)
             _breaker_ok(backend)
             return judged
         except Exception:  # noqa: BLE001  单档失败即降级

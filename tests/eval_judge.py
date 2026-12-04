@@ -92,25 +92,34 @@ def pct(values, p):
     return round(values[k], 4)
 
 
-def evaluate(cases, name, title_to_id):
+def evaluate(cases, name, title_to_id, repeat=1):
     from mcp_server import server as S  # noqa: PLC0415
 
     rows = []
+    unstable = []
     for case in cases:
-        t0 = time.time()
-        r = json.loads(S.minime_decide(
-            case["question"], project=case.get("project") or "",
-            scope_mode=case.get("scope_mode") or "project"))
-        elapsed = time.time() - t0
-        cited_titles = [t for t, aid in title_to_id.items() if aid in set(r["cited"])]
-        expected = case.get("expected_titles") or []
-        hit = len(set(expected) & set(cited_titles)) / len(expected) if expected else None
-        rows.append({
-            "id": case["id"], "expected": case["expected_verdict"],
-            "verdict": r["verdict"], "source": r["confidence_breakdown"]["answer_source"],
-            "confidence": r["confidence"], "cited": cited_titles,
-            "recall": hit, "elapsed": elapsed,
-        })
+        verdicts = []
+        row = None
+        for _ in range(max(1, repeat)):
+            t0 = time.time()
+            r = json.loads(S.minime_decide(
+                case["question"], project=case.get("project") or "",
+                scope_mode=case.get("scope_mode") or "project"))
+            elapsed = time.time() - t0
+            verdicts.append(r["verdict"])
+            cited_titles = [t for t, aid in title_to_id.items()
+                            if aid in set(r.get("cited") or [])]
+            expected = case.get("expected_titles") or []
+            hit = len(set(expected) & set(cited_titles)) / len(expected) if expected else None
+            row = {
+                "id": case["id"], "expected": case["expected_verdict"],
+                "verdict": r["verdict"], "source": r["confidence_breakdown"]["answer_source"],
+                "confidence": r["confidence"], "cited": cited_titles,
+                "recall": hit, "elapsed": elapsed,
+            }
+        if len(set(verdicts)) > 1:
+            unstable.append({"id": case["id"], "verdicts": verdicts})
+        rows.append(row)
 
     ok = sum(1 for x in rows if x["verdict"] == x["expected"])
     answerable = [x for x in rows if x["expected"] == "answerable"]
@@ -144,6 +153,9 @@ def evaluate(cases, name, title_to_id):
         "latency_p95_s": pct([x["elapsed"] for x in rows], 0.95),
         "calibration_ece": round(ece, 3),
         "calibration": calib,
+        "repeat": max(1, repeat),
+        "unstable": unstable,
+        "stable_ratio": round(1 - len(unstable) / len(rows), 3) if rows else None,
         "failures": [x for x in rows if x["verdict"] != x["expected"]],
     }
 
@@ -152,6 +164,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--golden", default=os.path.join(ROOT, "tests/golden/judge_cases.jsonl"))
     p.add_argument("--backends", default="rules")
+    p.add_argument("--repeat", type=int, default=1, help="同一用例重复运行次数（查 verdict 稳定性）")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
@@ -167,7 +180,7 @@ def main():
                 print(f"! 未知 backend: {name}", file=sys.stderr)
                 continue
             apply_backend(name)
-            out.append(evaluate(cases, name, title_to_id))
+            out.append(evaluate(cases, name, title_to_id, repeat=a.repeat))
         if a.json:
             print(json.dumps(out, ensure_ascii=False, indent=2))
         else:
@@ -177,10 +190,12 @@ def main():
                       f"false_reject={r['insufficient_false_reject']} "
                       f"fallback={r['rules_fallback']} "
                       f"p50={r['latency_p50_s']}s p95={r['latency_p95_s']}s "
-                      f"ece={r['calibration_ece']}")
+                      f"ece={r['calibration_ece']} stable={r['stable_ratio']}")
                 for f in r["failures"][:5]:
                     print(f"  FAIL {f['id']} expected={f['expected']} "
                           f"got={f['verdict']} src={f['source']} q={f['id']}")
+                for u in r["unstable"][:5]:
+                    print(f"  UNSTABLE {u['id']} {u['verdicts']}")
     finally:
         import shutil  # noqa: PLC0415
         shutil.rmtree(home, ignore_errors=True)

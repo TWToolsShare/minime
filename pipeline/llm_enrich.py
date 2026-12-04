@@ -62,6 +62,8 @@ def llm_chat(cfg, messages, timeout=None):
         "stream": False,
         "max_tokens": c.get("max_tokens", 2048),
     }
+    if c.get("seed") is not None:
+        payload["seed"] = int(c["seed"])
     # 推理型模型（Qwen3 等）会先产出 reasoning_content，归纳任务关掉思考更稳更快
     if c.get("disable_thinking", True):
         payload["chat_template_kwargs"] = {"enable_thinking": False}

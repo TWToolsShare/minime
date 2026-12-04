@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import sys
 import time
 import uuid
@@ -30,7 +31,9 @@ _TOOL_GROUPS = {
     "project_context": "read", "troubleshoot": "read", "filter": "read",
     "profile": "read", "blindspots": "read", "workspaces": "read",
     "sync_status": "read", "health": "read",
-    "remember": "write", "feedback": "write", "tag": "write", "settle": "write",
+    "remember": "write", "feedback": "write", "tag": "write",
+    # settle 只结算 usage_event，不改知识内容，归 read 以支持只读接入的反馈闭环
+    "settle": "read",
     "config": "admin", "collect": "admin", "pack": "admin", "sync": "admin",
 }
 
@@ -79,6 +82,12 @@ def _tool(fn):
 
 def _conn():
     return R.connect()
+
+
+def _is_lock_error(e):
+    """只把 SQLite 的锁/忙冲突当作可重试；其余 OperationalError 继续暴露。"""
+    msg = str(e).lower()
+    return "locked" in msg or "busy" in msg
 
 
 def _scope_filter(project, scope_mode):
@@ -190,7 +199,9 @@ def _cached_judge(cfg, question, packed, timeout=30):
     if ttl <= 0:
         return J.run(question, packed, cfg, timeout), False
     model = str((cfg.get("llm") or {}).get("model") or "")
-    raw = "\0".join([",".join(J.order(cfg)), model, question.strip(),
+    raw = "\0".join([",".join(J.order(cfg)), model,
+                     str((cfg.get("llm") or {}).get("temperature", 0.2)),
+                     J.prompt_fingerprint(), question.strip(),
                      "|".join(p["atom_id"] for p in packed)])
     key = hashlib.sha1(raw.encode("utf-8")).hexdigest()
     now = time.time()
@@ -206,7 +217,7 @@ def _cached_judge(cfg, question, packed, timeout=30):
 
 
 def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
-            project="", auto_feedback=True, surface="mcp"):
+            project="", auto_feedback=True, surface="mcp", debug=False):
     cfg = R.config.load()
     mode = R.config.answer_mode(cfg)
     min_score = float((cfg.get("answer") or {}).get("decide_min_score", 0.55))
@@ -219,7 +230,8 @@ def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
     kinds = {p["kind"] for p in packed}
     strong = [p for p in packed if p["score"] >= min_score and p["trust_tier"] <= 2]
 
-    judged, used_ids, unknown_reason = None, [], None
+    judged, used_ids = None, []
+    considered = []
     cached = False
     conflict = False
     if mode == "llm" and packed:
@@ -236,7 +248,9 @@ def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
                       if picked else 0.0)
         conflict = judged.conflict
         if verdict != "answerable":
-            unknown_reason = answer
+            # cited 只表示「可用于作答」；检索到但不足以作答的候选单独放 considered
+            considered = list(used_ids)
+            used_ids = []
     elif strong:
         # 规则路径（answer.mode=rules，或模型不可达时的兜底）
         verdict = "answerable"
@@ -256,45 +270,67 @@ def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
         picked = []
 
     applied = _annotate_applicability(conn, packed, project)
-    applicability = next((applied[aid] for aid in used_ids if applied.get(aid)), "unknown")
+    applicability = next((applied[aid] for aid in (used_ids or considered)
+                          if applied.get(aid)), "unknown")
     decision_confidence = _decision_confidence(confidence, picked)
+    judge_debug = None
+    if debug:
+        judge_debug = {
+            "backend": judged.backend if judged else ("rules" if strong else "none"),
+            "order": J.order(cfg),
+            "cached": cached,
+            "prompt_sha": J.prompt_fingerprint(),
+            "temperature": (cfg.get("llm") or {}).get("temperature", 0.2),
+            "elapsed_ms": judged.elapsed_ms if judged else None,
+            "raw": judged.raw if judged else None,
+        }
 
     # 引用即反馈：默认沿用旧行为；auto_feedback=false 时只登记待结算 token，不记 cited。
+    # 流水线持写锁时反馈只是遥测，失败不影响本次判定返回。
     usage_token = None
     if used_ids and not cached:
-        if auto_feedback:
-            R.record_feedback_many(conn, used_ids, "cited", question[:200], surface=surface)
-        else:
-            usage_token = "ut_" + uuid.uuid4().hex[:16]
-            now = int(time.time())
-            conn.execute("DELETE FROM usage_pending WHERE created_at < ?", (now - 3600,))
-            conn.execute(
-                "INSERT INTO usage_pending(token,atom_ids,event,query,surface,created_at)"
-                " VALUES (?,?,?,?,?,?)",
-                (usage_token, ",".join(used_ids), "cited", question[:200], surface, now))
-            conn.commit()
+        try:
+            if auto_feedback:
+                R.record_feedback_many(conn, used_ids, "cited", question[:200],
+                                       surface=surface)
+            else:
+                usage_token = "ut_" + uuid.uuid4().hex[:16]
+                now = int(time.time())
+                conn.execute("DELETE FROM usage_pending WHERE created_at < ?",
+                             (now - 3600,))
+                conn.execute(
+                    "INSERT INTO usage_pending(token,atom_ids,event,query,surface,created_at)"
+                    " VALUES (?,?,?,?,?,?)",
+                    (usage_token, ",".join(used_ids), "cited", question[:200], surface, now))
+                conn.commit()
+        except sqlite3.OperationalError as e:
+            if not _is_lock_error(e):
+                raise
+            conn.rollback()
+            usage_token = None
 
     counter = [p["title"] for p in packed if p["kind"] == "troubleshooting"][:3]
     unknowns = []
-    if unknown_reason:
-        unknowns.append(unknown_reason)
     if conflict:
         unknowns.append("证据之间存在冲突，建议复核")
     if scope and not any(scope in (p["scope"] or "") for p in packed):
         unknowns.append(f"缺少 {scope} 的直接证据，仅用通用知识推断")
     if len(packed) < 3:
         unknowns.append("可用证据条数偏少，结论可能片面")
+    cite_key = "cited" if verdict == "answerable" else "considered"
+    cite_val = used_ids if verdict == "answerable" else considered
     if compact:
         out = {
             "verdict": verdict,
             "answer": answer,
             "confidence": round(min(confidence, 1.0), 3),
             "decision_confidence": decision_confidence,
-            "cited": used_ids,
+            cite_key: cite_val,
             "source": source,
             "applicability": applicability,
             "unknowns": unknowns,
             "policy": "只依据用户已沉淀的知识作答；无证据时明确返回 insufficient_evidence",
+            **({"judge_debug": judge_debug} if debug else {}),
         }
         if usage_token:
             out["usage_token"] = usage_token
@@ -304,7 +340,7 @@ def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
         "answer": answer,
         "confidence": round(min(confidence, 1.0), 3),
         "decision_confidence": decision_confidence,
-        "cited": used_ids,
+        cite_key: cite_val,
         "applicability": applicability,
         "confidence_breakdown": {
             "answer_source": source,
@@ -320,6 +356,7 @@ def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
         "counterpoints": counter,
         "unknowns": unknowns,
         "policy": "只依据用户已沉淀的知识作答；无证据时明确返回 insufficient_evidence",
+        **({"judge_debug": judge_debug} if debug else {}),
     }
     if usage_token:
         out["usage_token"] = usage_token
@@ -330,17 +367,21 @@ def _decide(conn, question, scope=None, filter_ast=None, top_k=5, compact=False,
 @_tool
 def minime_decide(question: str, scope: str = "", project: str = "",
                   scope_mode: str = "project", compact: bool = False,
-                  auto_feedback: bool = True, surface: str = "mcp") -> str:
+                  auto_feedback: bool = True, surface: str = "mcp",
+                  debug: bool = False) -> str:
     """基于知识库证据回答问题，返回判断、证据与不确定性；证据不足时返回 insufficient_evidence。
     question: 要判断的问题。scope/project: 限定作用域（如 tech:docker）。
     scope_mode: project（默认）| project_then_global | all。
     compact=true 时只返回 verdict/answer/confidence/cited/applicability/unknowns，省 token。
+    verdict=insufficient_evidence 时返回 considered（检索到但不足以作答），不返回 cited。
+    debug=true 时附加 judge_debug（判定后端、原始返回、耗时、prompt 指纹与温度）。
     auto_feedback=false 时返回 usage_token，需再调 minime_settle 结算；surface 用于区分入口。"""
     conn = _conn()
     flt = _scope_filter(project, scope_mode)
     return json.dumps(_decide(conn, question, scope or project or None, flt,
                               compact=compact, project=project,
-                              auto_feedback=auto_feedback, surface=surface),
+                              auto_feedback=auto_feedback, surface=surface,
+                              debug=debug),
                       ensure_ascii=False, separators=(",", ":"))
 
 
@@ -353,26 +394,34 @@ def minime_settle(usage_token: str, outcome: str = "accepted",
         return json.dumps({"ok": False, "error": f"unknown outcome: {outcome}"},
                           ensure_ascii=False)
     conn = _conn()
-    now = int(time.time())
-    row = conn.execute(
-        "SELECT atom_ids,surface,query,created_at FROM usage_pending WHERE token=?",
-        (usage_token,)).fetchone()
-    if not row:
-        return json.dumps({"ok": False, "error": "token 不存在或已结算"},
-                          ensure_ascii=False)
-    if now - int(row["created_at"]) > 3600:
+    try:
+        now = int(time.time())
+        row = conn.execute(
+            "SELECT atom_ids,surface,query,created_at FROM usage_pending WHERE token=?",
+            (usage_token,)).fetchone()
+        if not row:
+            return json.dumps({"ok": False, "error": "token 不存在或已结算"},
+                              ensure_ascii=False)
+        if now - int(row["created_at"]) > 3600:
+            conn.execute("DELETE FROM usage_pending WHERE token=?", (usage_token,))
+            conn.commit()
+            return json.dumps({"ok": False, "error": "token 已过期"}, ensure_ascii=False)
+        ids = [x for x in (row["atom_ids"] or "").split(",") if x]
+        src = surface or row["surface"] or "mcp"
+        for aid in ids:
+            R.record_feedback(conn, aid, outcome, row["query"], surface=src)
         conn.execute("DELETE FROM usage_pending WHERE token=?", (usage_token,))
         conn.commit()
-        return json.dumps({"ok": False, "error": "token 已过期"}, ensure_ascii=False)
-    ids = [x for x in (row["atom_ids"] or "").split(",") if x]
-    src = surface or row["surface"] or "mcp"
-    for aid in ids:
-        R.record_feedback(conn, aid, outcome, row["query"], surface=src)
-    conn.execute("DELETE FROM usage_pending WHERE token=?", (usage_token,))
-    conn.commit()
-    return json.dumps({"ok": True, "token": usage_token, "outcome": outcome,
-                       "atom_ids": ids, "recorded": len(ids)},
-                      ensure_ascii=False, separators=(",", ":"))
+        return json.dumps({"ok": True, "token": usage_token, "outcome": outcome,
+                           "atom_ids": ids, "recorded": len(ids)},
+                          ensure_ascii=False, separators=(",", ":"))
+    except sqlite3.OperationalError as e:
+        if not _is_lock_error(e):
+            raise
+        conn.rollback()
+        return json.dumps({"ok": False, "retryable": True,
+                           "error": "database is locked（后台流水线写入中），请稍后重试",
+                           "detail": str(e)[:200]}, ensure_ascii=False)
 
 
 @_tool
@@ -407,8 +456,15 @@ def minime_recall(query: str, kinds: str = "", project: str = "",
     hits = R.search(conn, query, flt, kinds=klist, limit=min(limit, 30),
                     log_usage=True, include_dormant=True)
     cited = [x.strip() for x in cited_ids.split(",") if x.strip()]
-    fb = R.record_feedback_many(conn, cited, "cited", query[:200], surface="mcp") \
-        if cited else {"recorded": 0}
+    fb = {"recorded": 0}
+    if cited:
+        try:
+            fb = R.record_feedback_many(conn, cited, "cited", query[:200], surface="mcp")
+        except sqlite3.OperationalError as e:
+            if not _is_lock_error(e):
+                raise
+            # 显式引用反馈同样只是遥测，锁冲突时保留检索结果
+            conn.rollback()
     return json.dumps({"query": query, "count": len(hits), "cited": fb["recorded"],
                        "items": _pack(hits, conn)},
                       ensure_ascii=False, separators=(",", ":"))
@@ -469,33 +525,42 @@ def minime_remember(title: str, body: str, kind: str = "fact",
         return json.dumps({"error": f"unknown confirmed_by: {confirmed_by}"},
                           ensure_ascii=False)
     conn = _conn()
-    w = Writer(conn, full=False)
-    facets = []
-    if project:
-        facets += [w.put_facet("project", p.strip()) for p in project.split(",") if p.strip()]
-    for t in [x.strip() for x in tech.split(",") if x.strip()] + detect_tech(body):
-        facets.append(w.put_facet("tech", t))
-    facets += [w.put_facet("scene", s) for s in detect_scene(body)]
-    trust_tier = 1 if confirmed_by == "user" else 2
-    veracity = 0.95 if confirmed_by == "user" else 0.8
-    source_ref = f"session:{source_session}" if source_session else f"mcp@{int(time.time())}"
-    aid = w.add_atom(kind=kind, title=title, body=body, summary=body[:160],
-                     scope=scope or (f"project:{project.split(',')[0]}" if project else None),
-                     confidence=0.95, veracity=veracity, importance=0.7,
-                     trust_tier=trust_tier, source_kind="manual", source_ref=source_ref,
-                     excerpt=body[:400], facets=facets)
-    # 新写入的知识要进默认知识集，否则开启资源包过滤时会被 visible_sql 过滤掉
-    P.ensure(conn)
-    conn.execute(
-        "INSERT OR IGNORE INTO pack_atom(collection_id,atom_id,added_at) VALUES (?,?,?)",
-        (P.DEFAULT_COLLECTION_ID, aid, int(time.time())))
-    P.refresh_counts(conn)
-    conn.commit()
-    return json.dumps({"atom_id": aid, "kind": kind, "confirmed_by": confirmed_by,
-                       "trust_tier": trust_tier, "veracity": veracity,
-                       "searchable": True,
-                       "half_life_days": HALF_LIFE.get(kind, 90)},
-                      ensure_ascii=False, separators=(",", ":"))
+    try:
+        w = Writer(conn, full=False)
+        facets = []
+        proj_pairs = [w.put_project(p.strip()) for p in project.split(",") if p.strip()]
+        facets += [fid for fid, _ in proj_pairs]
+        for t in [x.strip() for x in tech.split(",") if x.strip()] + detect_tech(body):
+            facets.append(w.put_facet("tech", t))
+        facets += [w.put_facet("scene", s) for s in detect_scene(body)]
+        trust_tier = 1 if confirmed_by == "user" else 2
+        veracity = 0.95 if confirmed_by == "user" else 0.8
+        source_ref = f"session:{source_session}" if source_session else f"mcp@{int(time.time())}"
+        aid = w.add_atom(kind=kind, title=title, body=body, summary=body[:160],
+                         scope=scope or (f"project:{proj_pairs[0][1]}" if proj_pairs else None),
+                         confidence=0.95, veracity=veracity, importance=0.7,
+                         trust_tier=trust_tier, source_kind="manual", source_ref=source_ref,
+                         excerpt=body[:400], facets=facets)
+        # 新写入的知识要进默认知识集，否则开启资源包过滤时会被 visible_sql 过滤掉
+        P.ensure(conn)
+        conn.execute(
+            "INSERT OR IGNORE INTO pack_atom(collection_id,atom_id,added_at) VALUES (?,?,?)",
+            (P.DEFAULT_COLLECTION_ID, aid, int(time.time())))
+        P.refresh_counts(conn)
+        conn.commit()
+        return json.dumps({"atom_id": aid, "kind": kind, "confirmed_by": confirmed_by,
+                           "trust_tier": trust_tier, "veracity": veracity,
+                           "searchable": True,
+                           "half_life_days": HALF_LIFE.get(kind, 90)},
+                          ensure_ascii=False, separators=(",", ":"))
+    except sqlite3.OperationalError as e:
+        if not _is_lock_error(e):
+            raise
+        conn.rollback()
+        return json.dumps({"ok": False, "retryable": True,
+                           "error": "database is locked（后台流水线写入中），请稍后重试",
+                           "detail": str(e)[:200]},
+                          ensure_ascii=False)
 
 
 @_tool
@@ -695,7 +760,18 @@ def minime_sync_status() -> str:
     return json.dumps(MS.stats(R.connect()), ensure_ascii=False, separators=(",", ":"))
 
 
-_HEALTH_CACHE = {"ts": 0.0, "payload": None}
+_HEALTH_CACHE = {}          # 配置指纹 -> {"ts": float, "payload": dict}
+_HEALTH_TTL = 30
+
+
+def _health_cache_key(probe, cfg):
+    """probe + 关键配置指纹：配置变了立刻重新探测，不会复用旧健康结论。"""
+    emb = cfg.get("embedding") or {}
+    return "|".join([
+        probe, R.config.answer_mode(cfg), str(bool((cfg.get("llm") or {}).get("enabled"))),
+        str(bool(emb.get("enabled"))), str(emb.get("base_url") or ""),
+        str(emb.get("model") or ""), str(emb.get("query_timeout_s") or ""),
+    ])
 
 
 def _collect_lag_min():
@@ -715,19 +791,27 @@ def _collect_lag_min():
 
 
 @_tool
-def minime_health() -> str:
-    """探测知识库、本地模型、向量与采集延迟，供调用方决定是否直接降级（结果缓存 30s）。"""
-    now = time.time()
-    if _HEALTH_CACHE["payload"] and now - _HEALTH_CACHE["ts"] < 30:
-        return json.dumps(_HEALTH_CACHE["payload"], ensure_ascii=False,
-                          separators=(",", ":"))
+def minime_health(probe: str = "config") -> str:
+    """探测知识库、本地模型、向量与采集延迟，供调用方决定是否直接降级（结果缓存 30s）。
+    probe=config（默认，只看配置）| live（真实探活 embedding，2s 超时）。"""
+    probe = (probe or "config").strip().lower()
+    if probe not in ("config", "live"):
+        return json.dumps({"ok": False, "error": f"unknown probe: {probe}"},
+                          ensure_ascii=False)
     cfg = R.config.load()
+    key = _health_cache_key(probe, cfg)
+    now = time.time()
+    hit = _HEALTH_CACHE.get(key)
+    if hit and now - hit["ts"] < _HEALTH_TTL:
+        return json.dumps(hit["payload"], ensure_ascii=False,
+                          separators=(",", ":"))
     conn = _conn()
     try:
         atoms, updated = conn.execute(
             "SELECT COUNT(*), MAX(updated_at) FROM atom").fetchone()
     finally:
         conn.close()
+    import embed  # noqa: PLC0415
     import llm_enrich as L  # noqa: PLC0415
     llm_enabled = bool((cfg.get("llm") or {}).get("enabled"))
     mode = R.config.answer_mode(cfg)
@@ -736,23 +820,35 @@ def minime_health() -> str:
     llm = (L.health(cfg, timeout=2) if llm_probe else
            {"ok": False, "error": "answer.mode=rules"})
     emb_cfg = cfg.get("embedding") or {}
+    emb_enabled = bool(emb_cfg.get("enabled"))
+    emb_configured = bool(emb_enabled and emb_cfg.get("base_url") and emb_cfg.get("model"))
+    emb_error = None
+    if probe == "live":
+        emb_ok = emb_configured and embed.healthy(emb_cfg, timeout=2)
+        if emb_configured and not emb_ok:
+            emb_error = "embedding 探活失败（网络/鉴权/模型不可达）"
+    else:
+        emb_ok = emb_configured
+    emb = {"ok": bool(emb_ok), "enabled": emb_enabled,
+           "model": emb_cfg.get("model") or "", "probe": probe}
+    if emb_error:
+        emb["error"] = emb_error
     payload = {
         "kb": {"atoms": atoms, "last_updated_at": updated, "path": paths.KB},
         "llm": {"ok": bool(llm.get("ok")), "enabled": llm_enabled,
                 "probed": llm_probe,
                 "model": (cfg.get("llm") or {}).get("model"),
                 "error": llm.get("error")},
-        "embedding": {"ok": bool(emb_cfg.get("enabled") and emb_cfg.get("base_url")
-                                 and emb_cfg.get("model")),
-                      "enabled": bool(emb_cfg.get("enabled")),
-                      "model": emb_cfg.get("model") or "",
-                      "probe": "config"},
+        "embedding": emb,
         "collect_lag_min": _collect_lag_min(),
         "answer_mode": mode,
-        "degraded": mode == "llm" and not llm.get("ok"),
+        "degraded": ((mode == "llm" and not llm.get("ok"))
+                     or (probe == "live" and emb_enabled and not emb_ok)),
         "judge": {"order": J.order(cfg), "backends": J.status()},
     }
-    _HEALTH_CACHE.update(ts=now, payload=payload)
+    if len(_HEALTH_CACHE) >= 8:
+        _HEALTH_CACHE.clear()
+    _HEALTH_CACHE[key] = {"ts": now, "payload": payload}
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
