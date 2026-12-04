@@ -1,6 +1,6 @@
 # 更新记录
 
-## v0.1.0rc20（未发布）
+## v0.1.0rc20（2026-12-04）
 
 ### 破坏性变更
 
@@ -18,7 +18,11 @@
 
 - **判定调试与缓存指纹**：`decide(debug=true)` 返回 `judge_debug`（backend / raw / elapsed_ms / prompt_sha / temperature / cached）；`decide_cache` 的 key 加入提示词指纹与温度，配置变化后不再复用旧结论；`llm.seed` 可透传。
 - **health live 探活**：`minime_health(probe="live")` 真实探测 embedding（2s 超时），失败时 `ok=false`、`degraded=true`；默认 `probe="config"` 行为不变。
-- **回归入口**：`tests/regression_rc20.py` 覆盖 F1–F6；golden 增加 c31，`tests/eval_judge.py` 支持 `--repeat N` 查看 verdict 稳定性。
+- **回归入口**：`tests/regression_rc20.py` 覆盖 F1–F8；golden 增加 c31，`tests/eval_judge.py` 支持 `--repeat N` 查看 verdict 稳定性。
+
+### 说明
+
+- 版本号 `0.1.0rc20` 对应 `v0.1.0-pre.20`。
 
 ## v0.1.0rc19（2026-12-04）
 
