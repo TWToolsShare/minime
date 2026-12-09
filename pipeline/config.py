@@ -65,7 +65,8 @@ DEFAULTS = {
         "reclassify": True, "kind_min_score": 0.55,
         "sources": ["local_doc", "obsidian", "cloud_conversation", "snapshot_turn",
                     "workbuddy_session", "workbuddy_memory", "qoder_session",
-                    "codex_session", "doubao_conversation"],
+                    "codex_session", "grok_build_session", "doubao_conversation",
+                    "doubao_document"],
     },
     "consolidate": {
         "enabled": True, "similarity": 0.88, "body_similarity": 0.85,
@@ -122,6 +123,10 @@ DEFAULTS = {
         },
         "codex": {
             # 留空自动扫描 CODEX_HOME 或 ~/.codex/sessions
+            "roots": [],
+        },
+        "grok_build": {
+            # 留空自动扫描 Grok Build / Cursor 的 User 目录
             "roots": [],
         },
         "intervals": {},

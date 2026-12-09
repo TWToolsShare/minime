@@ -10,7 +10,7 @@
 
 <p align="center">Turn the work you do with AI into a second self you can always ask.</p>
 
-The decisions you made, the pitfalls you hit, and the conventions you set in Trae, Codex, Qoder, or WorkBuddy are scattered across chat logs. A few days later, they are hard to find again. minime collects those traces on your machine, turns them into searchable knowledge, and hands them back to AI through chat or MCP — so it answers with your past judgement instead of generic advice.
+The decisions you made, the pitfalls you hit, and the conventions you set in Trae, Codex, Grok Build (formerly Cursor), Qoder, or WorkBuddy are scattered across chat logs. A few days later, they are hard to find again. minime collects those traces on your machine, turns them into searchable knowledge, and hands them back to AI through chat or MCP — so it answers with your past judgement instead of generic advice.
 
 - **Read-only collection**: never modifies the data of the apps it reads
 - **Local-first**: your knowledge base, config, and logs stay on your own machine
@@ -147,12 +147,14 @@ Knowledge cited in a chat answer is also boosted automatically. That is the "get
 | **Local docs / notes / code** | Required | Settings → **Local sources → Directories**, one path per line |
 | **Obsidian** | Usually none | Vaults are discovered automatically; frontmatter, `[[wikilinks]]`, and `#tags` are supported |
 | **WorkBuddy / WorkBuddy AI** | None | Sessions, long-term memory, and filled-in identity files |
-| **Qoder** | None | Local sessions, message text, and per-turn changed files |
+| **Qoder** | None | Local session metadata and visible user/assistant messages |
 | **Codex** | None | Local CLI / desktop sessions; raw archives keep visible user and assistant text, while the knowledge base extracts user input only |
+| **Grok Build (formerly Cursor)** | None | Local agent session metadata and visible user/assistant messages; checkpoints, diffs, and tool output are excluded |
 | **Doubao** | Required | Recommended: export JSON / Markdown to a fixed directory and set **Doubao export directory** in Settings |
 
 A few notes:
 
+- **Session scope**: every conversation source keeps metadata (title, workspace, model, time) plus visible user/assistant messages. File changes, diffs, checkpoints, tool calls, and tool results are excluded. Trae snapshots, file history, memory, Obsidian, and local documents are separate knowledge sources and remain unchanged.
 - **Local directories**: changes take effect on the next collection; use `minime collect --force` to collect immediately.
 - **Obsidian privacy**: add `private: true` or `minime: ignore` to a note's frontmatter and the whole note is skipped.
 - **Doubao**: the export-directory route needs no system permissions. Only direct reads from the Doubao app container require macOS Full Disk Access for the terminal running minime (not for Doubao itself), and content stored in IndexedDB still needs the export route.
@@ -167,7 +169,7 @@ In Settings → **Local sources → Directories**, add one path per line (or set
 
 | Your situation | Suggested directories |
 |---|---|
-| Only use AI coding assistants (Trae / Cursor, etc.) | Nothing to add — sessions, snapshots, and file history are collected automatically |
+| Only use AI coding assistants (Trae / Grok Build, etc.) | Nothing to add — sessions are collected automatically; Trae additionally collects snapshots and file history |
 | You have personal notes (other than Obsidian) | `~/notes`, `~/Documents/notes` |
 | You write code | Your code root, e.g. `~/code`, `~/projects`, `~/workspace` |
 | You hoard docs and references | `~/Documents` (unless it contains huge media/backup folders) |
@@ -198,7 +200,7 @@ The structure in `config.json` (`~/Library/Application Support/minime/config.jso
 
 ---
 
-## Connect to Trae / Claude Code / Cursor
+## Connect to Trae / Claude Code / Grok Build (Cursor)
 
 Let your AI client call the knowledge base directly:
 

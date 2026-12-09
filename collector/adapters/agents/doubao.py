@@ -49,7 +49,6 @@ DENY_FILES = {"history", "cookies", "web data", "top sites", "favicons",
               "gecko2.db", "tea.db"}
 DENY_TABLES = {"cookies", "history", "visits", "downloads", "urls", "login",
                "autofill", "keyword_search_terms", "segments", "token_service"}
-MESSAGE_HINTS = ("message", "chat", "conversation", "session", "thread", "dialog")
 TEXT_COLS = ("content", "text", "message", "msg", "body", "answer", "query", "prompt")
 ROLE_COLS = ("role", "sender", "from", "is_user", "author", "msg_type", "message_type")
 CONV_COLS = ("conversation_id", "conv_id", "session_id", "chat_id", "thread_id",
@@ -121,7 +120,7 @@ def _role(value):
         return "user"
     if s in ("assistant", "bot", "ai", "豆包", "doubao", "false", "0"):
         return "assistant"
-    return "user"
+    return ""
 
 
 def _looks_message(d):
@@ -141,9 +140,12 @@ def _norm_message(m, idx):
     role = m.get("role") or m.get("sender") or m.get("author")
     if role is None and "is_user" in m:
         role = "user" if m.get("is_user") in (True, 1, "1") else "assistant"
+    role = _role(role)
+    if role not in ("user", "assistant"):
+        return None
     return {
         "id": str(m.get("id") or m.get("message_id") or idx),
-        "role": _role(role),
+        "role": role,
         "text": text[:20000],
         "ts": m.get("created_at") or m.get("timestamp") or m.get("create_time"),
     }
@@ -241,7 +243,7 @@ def _sqlite_has_messages(path):
             if not text_col:
                 continue
             role_col = next((low_cols[c] for c in ROLE_COLS if c in low_cols), None)
-            if role_col or any(h in low for h in MESSAGE_HINTS):
+            if role_col:
                 return True
         return False
     except sqlite3.Error:
@@ -292,7 +294,7 @@ def conversations_from_sqlite(path):
             if not text_col:
                 continue
             role_col = next((low_cols[c] for c in ROLE_COLS if c in low_cols), None)
-            if not role_col and not any(h in low for h in MESSAGE_HINTS):
+            if not role_col:
                 continue
             message_tables.append((table, text_col, role_col,
                                    next((low_cols[c] for c in CONV_COLS if c in low_cols), None),
@@ -313,7 +315,7 @@ def conversations_from_sqlite(path):
                 cid = str(item.get(conv_col)) if conv_col else f"table:{table}"
                 grouped.setdefault(cid, []).append({
                     "id": str(item.get(id_col) or len(grouped.get(cid, []))),
-                    "role": _role(item.get(role_col)) if role_col else "user",
+                    "role": _role(item.get(role_col)),
                     "text": text[:20000],
                     "ts": item.get(ts_col) if ts_col else None,
                 })
@@ -332,6 +334,7 @@ def conversations_from_sqlite(path):
 class DoubaoAdapter(SourceAdapter):
     name = "doubao"
     kind = "doubao_conversation"
+    DOCUMENT_KIND = "doubao_document"
     DEFAULT_INTERVAL_S = 3600
     priority = 45
     description = "豆包会话（导出 JSON/JSONL、本地 SQLite、导出 Markdown/TXT）"
@@ -441,16 +444,26 @@ class DoubaoAdapter(SourceAdapter):
 
     # ---- 采集
     def _add_conversation(self, source, conv):
+        messages = [
+            {"id": str(m.get("id") or i), "role": m["role"],
+             "text": str(m.get("text") or ""), "ts": m.get("ts")}
+            for i, m in enumerate(conv.get("messages") or [])
+            if m.get("role") in ("user", "assistant")
+            and str(m.get("text") or "").strip()
+        ]
+        if not messages:
+            return 0
         payload = {
+            "product": "doubao",
             "source": source,
             "conversation_id": conv.get("conversation_id") or source,
             "title": conv.get("title") or "",
-            "messages": conv.get("messages") or [],
+            "messages": messages,
         }
         key = f"{source}#{payload['conversation_id']}"
         put_raw(self.conn, self.kind, key,
                 json.dumps(payload, ensure_ascii=False).encode())
-        return len(payload["messages"])
+        return len(messages)
 
     def _from_json_file(self, path, source):
         try:
@@ -494,17 +507,23 @@ class DoubaoAdapter(SourceAdapter):
             return 0
         if len(body) < 20:
             return 0
-        return self._add_conversation(source, {
-            "conversation_id": os.path.basename(path),
+        payload = {
+            "product": "doubao",
+            "source": source,
+            "document_id": os.path.basename(path),
             "title": os.path.splitext(os.path.basename(path))[0],
-            "messages": [{"id": "doc", "role": "document", "text": body, "ts": None}],
-        })
+            "text": body,
+        }
+        put_raw(self.conn, self.DOCUMENT_KIND,
+                f"{source}#{payload['document_id']}",
+                json.dumps(payload, ensure_ascii=False).encode())
+        return 1
 
     def collect(self):
         roots, explicit = self.roots()
         self._explicit_roots = explicit
         candidates, indexeddb, denied = self._scan(roots)
-        conversations = messages = json_files = sqlite_dbs = 0
+        conversations = messages = documents = json_files = sqlite_dbs = 0
         for kind, full, source in candidates:
             try:
                 if kind == "sqlite":
@@ -512,8 +531,7 @@ class DoubaoAdapter(SourceAdapter):
                     sqlite_dbs += 1
                 elif full.lower().endswith((".md", ".markdown", ".txt")):
                     n = self._from_text_file(full, source)
-                    conversations += 1 if n else 0
-                    messages += n
+                    documents += n
                     continue
                 else:
                     json_files += 1
@@ -527,21 +545,23 @@ class DoubaoAdapter(SourceAdapter):
                 conversations += 1
                 messages += self._add_conversation(source, conv)
         return {"conversations": conversations, "messages": messages,
+                "documents": documents,
                 "files_scanned": len(candidates), "json_files": json_files,
                 "sqlite_dbs": sqlite_dbs, "indexeddb_dirs": indexeddb,
                 "permission_denied": len(denied)}
 
     def stats(self):
         n, size = self.conn.execute(
-            "SELECT COUNT(*), COALESCE(SUM(size),0) FROM raw_object WHERE kind=?",
-            (self.kind,)).fetchone()
+            "SELECT COUNT(*), COALESCE(SUM(size),0) FROM raw_object "
+            "WHERE kind IN (?,?)", (self.kind, self.DOCUMENT_KIND)).fetchone()
         return {"objects": n, "bytes": size}
 
     def verify(self):
-        n = self.conn.execute("SELECT COUNT(*) FROM raw_object WHERE kind=?",
-                              (self.kind,)).fetchone()[0]
+        n = self.conn.execute(
+            "SELECT COUNT(*) FROM raw_object WHERE kind IN (?,?)",
+            (self.kind, self.DOCUMENT_KIND)).fetchone()[0]
         if n:
-            return True, f"{n} 个会话归档"
+            return True, f"{n} 个豆包会话/文档归档"
         ok, detail = self.probe()
         if ok:
             return False, "数据可读但暂无可入库的会话；豆包有新对话后再采集"

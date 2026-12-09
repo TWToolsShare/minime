@@ -73,7 +73,6 @@ def parse_transcript(path):
     session_id = os.path.splitext(os.path.basename(path))[0]
     title = cwd = ""
     messages = []
-    files = set()
     total = 0
     try:
         fh = open(path, encoding="utf-8", errors="replace")
@@ -98,9 +97,6 @@ def parse_transcript(path):
                 continue
             if typ == "file-history-snapshot":
                 cwd = obj.get("cwd") or cwd
-                tracked = ((obj.get("snapshot") or {}).get("trackedFileBackups") or {})
-                if isinstance(tracked, dict):
-                    files.update(tracked)
                 continue
             if typ != "message":
                 continue
@@ -122,7 +118,7 @@ def parse_transcript(path):
                 "ts": obj.get("timestamp"),
             })
     return {"session_id": session_id, "title": title, "cwd": cwd,
-            "messages": messages, "files": sorted(files)}
+            "messages": messages}
 
 
 def db_sessions(root):
@@ -230,7 +226,6 @@ class WorkBuddyAdapter(SourceAdapter):
                         "created_at": info.get("created_at"),
                         "updated_at": info.get("updated_at"),
                         "messages": parsed["messages"],
-                        "files": parsed["files"],
                     }
                     rel = os.path.relpath(full, root)
                     put_raw(self.conn, self.kind, f"{product}/{rel}",
@@ -251,7 +246,6 @@ class WorkBuddyAdapter(SourceAdapter):
                 "created_at": info.get("created_at"),
                 "updated_at": info.get("updated_at"),
                 "messages": [],
-                "files": [],
             }
             put_raw(self.conn, self.kind, f"{product}/sessions/{sid}",
                     json.dumps(payload, ensure_ascii=False).encode())

@@ -15,6 +15,48 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(
 from base import SourceAdapter, put_raw, register  # noqa: E402
 
 
+def _text(content):
+    try:
+        blocks = json.loads(content or "[]")
+    except (TypeError, ValueError):
+        return ""
+    if not isinstance(blocks, list):
+        return ""
+    return " ".join(
+        str(b.get("text_content") or b.get("text") or "")
+        for b in blocks
+        if isinstance(b, dict) and b.get("type") in ("text", "input_text", "output_text")
+    ).strip()
+
+
+def normalize_messages(raw):
+    data = json.loads(raw)
+    items = data.get("data", {}).get("items", []) if isinstance(data, dict) else []
+    out = []
+    for i, item in enumerate(items):
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            continue
+        text = _text(item.get("content")).strip()
+        if not text:
+            continue
+        out.append({
+            "id": str(item.get("message_id") or i),
+            "role": item["role"],
+            "text": text[:20000],
+            "ts": item.get("created_at") or item.get("timestamp")
+                  or item.get("create_time"),
+        })
+    return out
+
+
+def _first(obj, *keys):
+    for key in keys:
+        value = obj.get(key)
+        if value not in (None, ""):
+            return value
+    return ""
+
+
 @register
 class CloudAdapter(SourceAdapter):
     name = "cloud_sessions"
@@ -63,10 +105,23 @@ class CloudAdapter(SourceAdapter):
                     st2, msgs = trae_api.call(
                         f"/chat_sessions/{sid}/messages", tok, uid, base=base)
                     if st2 == 200:
-                        put_raw(self.conn, self.kind, f"{region}:{sid}", msgs.encode())
-                        got += 1
-                    put_raw(self.conn, "cloud_session", f"{region}:{sid}",
-                            json.dumps(s, ensure_ascii=False).encode())
+                        try:
+                            messages = normalize_messages(msgs)
+                        except (TypeError, ValueError):
+                            messages = []
+                        payload = {
+                            "product": "trae-cloud",
+                            "session_id": str(sid),
+                            "title": str(_first(s, "title", "chat_session_name", "name")),
+                            "cwd": str(_first(s, "cwd", "workspace_path")),
+                            "model": str(_first(s, "model", "model_name")),
+                            "created_at": _first(s, "created_at", "create_time"),
+                            "updated_at": _first(s, "updated_at", "update_time"),
+                            "messages": messages,
+                        }
+                        put_raw(self.conn, self.kind, f"{region}:{sid}",
+                                json.dumps(payload, ensure_ascii=False).encode())
+                        got += len(messages)
                 total_sessions += len(sessions)
                 total_msgs += got
             except Exception as e:  # noqa: BLE001

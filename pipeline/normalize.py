@@ -625,16 +625,25 @@ def ingest_cloud(w):
             raw[r["source"]] = r
     for sid, r in raw.items():
         data = json.load(open(_raw_path(r["path"]), encoding="utf-8"))
-        items = data.get("data", {}).get("items", [])
+        messages = data.get("messages")
+        if isinstance(messages, list):
+            items = messages
+        else:
+            items = data.get("data", {}).get("items", [])
         for it in items:
             if it.get("role") != "user":
                 continue
-            try:
-                blocks = json.loads(it.get("content") or "[]")
-            except ValueError:
-                continue
-            text = " ".join(b.get("text_content", "") for b in blocks
-                            if isinstance(b, dict) and b.get("type") == "text")
+            if isinstance(it.get("text"), str):
+                text = it["text"]
+            else:
+                try:
+                    blocks = json.loads(it.get("content") or "[]")
+                except ValueError:
+                    continue
+                text = " ".join(
+                    b.get("text_content", "") or b.get("text", "") for b in blocks
+                    if isinstance(b, dict)
+                    and b.get("type") in ("text", "input_text", "output_text"))
             text = text.strip()
             if len(text) < 8:
                 continue
@@ -830,11 +839,13 @@ AGENT_LABELS = {
     "workbuddy_session": "WorkBuddy",
     "qoder_session": "Qoder",
     "codex_session": "Codex",
+    "grok_build_session": "Grok Build",
 }
 AGENT_TOPICS = {
     "workbuddy_session": "workbuddy",
     "qoder_session": "qoder",
     "codex_session": "codex",
+    "grok_build_session": "grok-build",
 }
 DECISION_MARKERS = ("按你建议", "就这样", "确定", "同意", "改成", "用这个", "继续处理",
                     "决定", "必须", "不要用", "选这个", "采用")
@@ -1023,7 +1034,7 @@ def _doc_chunks(text, max_chars=4000):
 
 
 def ingest_doubao(w):
-    """豆包会话：用户提问 + 会话摘要；导出的文档按段落成知识。"""
+    """豆包会话抽用户提问；TXT/Markdown 文档单独按段落成知识。"""
     for r in load_manifest(w.manifest):
         if r["kind"] != "doubao_conversation":
             continue
@@ -1035,7 +1046,6 @@ def ingest_doubao(w):
         conv_id = str(data.get("conversation_id") or r["source"])
         ref = f"{data.get('source') or r['source']}#{conv_id}"
         user_msgs = [m for m in messages if m.get("role") == "user"]
-        docs = [m for m in messages if m.get("role") == "document"]
         title = (data.get("title") or "").strip()
         if not title and user_msgs:
             title = (user_msgs[0].get("text") or "").strip()[:60]
@@ -1064,21 +1074,29 @@ def ingest_doubao(w):
                        facets=[w.put_facet("activity", "conversation"),
                                w.put_facet("topic", "doubao")]
                        + [w.put_facet("tech", t) for t in detect_tech(text)])
-        for msg in docs:
-            for i, chunk in enumerate(_doc_chunks(msg.get("text") or "")[:40]):
-                head = re.match(r"#{1,4}[ \t]+(.+)", chunk)
-                sub = head.group(1).strip() if head else ""
-                w.add_atom(kind="fact",
-                           title=f"{title} · {sub}" if sub else f"{title} · {i + 1}",
-                           body=chunk, summary=_summary(chunk), scope=None,
-                           confidence=0.85, veracity=0.85, importance=0.5,
-                           trust_tier=2, raw_sha=r["sha256"],
-                           source_kind="doubao_conversation",
-                           source_ref=f"{ref}/doc/{i}",
-                           excerpt=chunk[:400],
-                           facets=[w.put_facet("activity", "local_doc"),
-                                   w.put_facet("topic", "doubao")]
-                           + [w.put_facet("tech", t) for t in detect_tech(chunk[:2000])])
+    for r in load_manifest(w.manifest):
+        if r["kind"] != "doubao_document":
+            continue
+        try:
+            data = json.load(open(_raw_path(r["path"]), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        title = (data.get("title") or data.get("document_id") or "豆包文档").strip()
+        ref = f"{data.get('source') or r['source']}#{data.get('document_id') or ''}"
+        for i, chunk in enumerate(_doc_chunks(data.get("text") or "")[:40]):
+            head = re.match(r"#{1,4}[ \t]+(.+)", chunk)
+            sub = head.group(1).strip() if head else ""
+            w.add_atom(kind="fact",
+                       title=f"{title} · {sub}" if sub else f"{title} · {i + 1}",
+                       body=chunk, summary=_summary(chunk), scope=None,
+                       confidence=0.85, veracity=0.85, importance=0.5,
+                       trust_tier=2, raw_sha=r["sha256"],
+                       source_kind="doubao_document",
+                       source_ref=f"{ref}/{i}",
+                       excerpt=chunk[:400],
+                       facets=[w.put_facet("activity", "local_doc"),
+                               w.put_facet("topic", "doubao")]
+                       + [w.put_facet("tech", t) for t in detect_tech(chunk[:2000])])
 
 
 # ---------------------------------------------------------------- main

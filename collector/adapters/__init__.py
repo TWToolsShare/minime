@@ -12,6 +12,7 @@
     workbuddy.py  WorkBuddy / WorkBuddy AI
     qoder.py      Qoder
     codex.py      Codex
+    grok_build.py Grok Build（原 Cursor）
     doubao.py     豆包（Doubao）
 
 新增源：在对应通道目录下写一个模块并 @register，然后在该通道的

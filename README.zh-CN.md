@@ -10,7 +10,7 @@
 
 <p align="center">把你和 AI 一起干的活，变成随时能问的「第二个你」。</p>
 
-你在 Trae、Codex、Qoder、WorkBuddy 里做过的判断、踩过的坑、定下的规范，大多散落在聊天记录里，过几天就找不回来。minime 在本机把这些轨迹收起来，整理成一条条可检索的知识，再用对话或 MCP 交还给 AI——让它按你以前的做法回答，而不是泛泛而谈。
+你在 Trae、Codex、Grok Build（原 Cursor）、Qoder、WorkBuddy 里做过的判断、踩过的坑、定下的规范，大多散落在聊天记录里，过几天就找不回来。minime 在本机把这些轨迹收起来，整理成一条条可检索的知识，再用对话或 MCP 交还给 AI——让它按你以前的做法回答，而不是泛泛而谈。
 
 - **只读采集**：不改动任何被采集应用的数据
 - **本地优先**：知识库、配置、日志都留在你自己的电脑上
@@ -147,12 +147,14 @@ minime chat --list                                     # 历史会话
 | **本地文档 / 笔记 / 代码** | 需要 | 设置页「本地数据源 → 采集目录」，每行一个路径 |
 | **Obsidian** | 一般不需要 | 自动发现 vault；也可手动指定。支持 frontmatter、`[[双链]]`、`#标签` |
 | **WorkBuddy / WorkBuddy AI** | 不需要 | 会话、长期记忆、已填写的身份文件 |
-| **Qoder** | 不需要 | 本地会话、消息正文、每轮改动的文件清单 |
+| **Qoder** | 不需要 | 本地会话元数据、用户与助手可见消息 |
 | **Codex** | 不需要 | 本地 CLI / 桌面端会话；原始归档保留用户与助手可见文本，知识库只抽用户原话 |
+| **Grok Build（原 Cursor）** | 不需要 | 本地 Agent 会话元数据、用户与助手可见消息；不采 checkpoint、diff、工具结果 |
 | **豆包** | 需要 | 推荐把导出的 JSON / Markdown 放到固定目录，再在设置页填「豆包导出目录」 |
 
 几点说明：
 
+- **会话范围**：所有会话源只保留元数据（标题、工作区、模型、时间）和 user/assistant 可见消息；文件变动、diff、checkpoint、工具调用与结果不进入会话归档。Trae 快照、文件历史、记忆、Obsidian 和本地文档属于独立知识源，不受此限制。
 - **本地目录**：加完目录后下次采集自动生效；想立刻采就 `minime collect --force`。
 - **Obsidian 隐私**：在某篇笔记的 frontmatter 里写 `private: true` 或 `minime: ignore`，整篇不会被采集。
 - **豆包**：导出目录方案不需要任何系统权限。只有想直接读豆包应用容器时才需要给「运行 minime 的终端」授予 macOS 完全磁盘访问权限（不是给豆包授权），且正文若存在 IndexedDB 中仍需走导出方案。
@@ -167,7 +169,7 @@ minime chat --list                                     # 历史会话
 
 | 你的情况 | 建议填的目录 |
 |---|---|
-| 只用 AI 编程助手（Trae / Cursor 等） | 不用填。会话、快照、文件历史会自动采集 |
+| 只用 AI 编程助手（Trae / Grok Build 等） | 不用填。会话会自动采集；Trae 另采快照和文件历史 |
 | 有个人笔记（Obsidian 除外） | `~/notes`、`~/Documents/notes` |
 | 写代码 | 你的代码根目录，例如 `~/code`、`~/projects`、`~/workspace` |
 | 资料/文档收集党 | `~/Documents`（若下面没有巨型媒体/备份目录） |
@@ -198,7 +200,7 @@ minime chat --list                                     # 历史会话
 
 ---
 
-## 接进 Trae / Claude Code / Cursor
+## 接进 Trae / Claude Code / Grok Build（Cursor）
 
 让 AI 客户端直接调用你的知识库：
 

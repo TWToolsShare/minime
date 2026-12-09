@@ -4,7 +4,8 @@
 
 ### 新增
 
-- **Codex 本地会话采集**：自动发现 `CODEX_HOME` 或 `~/.codex/sessions` 下的 rollout JSONL，归档会话元数据及用户/助手可见文本；知识库只抽用户原话，不采 developer/system、reasoning、工具调用/结果和改动文件路径。
+- **Codex / Grok Build 本地会话采集**：Codex 自动发现 `CODEX_HOME` 或 `~/.codex/sessions`；Grok Build（原 Cursor）只读 `state.vscdb` 的 composer/bubble。两者都只归档会话元数据及用户/助手可见文本，知识库只抽用户原话。
+- **会话采集口径统一**：Qoder、WorkBuddy、豆包会话和 Trae 云端会话只保留元数据与 user/assistant 消息；不采文件变动、diff、checkpoint、工具调用或结果。豆包 Markdown/TXT 导出继续作为独立文档源。
 
 ## v0.1.0rc20（2026-12-04）
 

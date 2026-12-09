@@ -48,7 +48,9 @@ def collect(conn):
             data = json.load(open(full, encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        cloud += data.get("data", {}).get("items", [])
+        messages = data.get("messages")
+        cloud += messages if isinstance(messages, list) else \
+            data.get("data", {}).get("items", [])
     tdb.close()
     return atoms, turns, turn_files, cloud
 
@@ -57,6 +59,11 @@ def user_texts(cloud):
     out = []
     for it in cloud:
         if it.get("role") != "user":
+            continue
+        if isinstance(it.get("text"), str):
+            txt = it["text"].strip()
+            if txt:
+                out.append(txt)
             continue
         try:
             blocks = json.loads(it.get("content") or "[]")

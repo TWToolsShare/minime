@@ -31,6 +31,12 @@ jobs:
       - name: 冒烟（空数据目录 → CLI / 模块 / 迁移 / Web）
         run: python tests/smoke.py
 
+      - name: 会话采集回归
+        run: |
+          python tests/test_session_payloads.py
+          python tests/test_grok_build_adapter.py
+          python tests/test_codex_adapter.py
+
       - name: 构建 wheel
         run: python -m pip wheel . --no-deps -w dist
 
@@ -48,6 +54,7 @@ jobs:
               "minime/collector/adapters/agents/workbuddy.py",
               "minime/collector/adapters/agents/qoder.py",
               "minime/collector/adapters/agents/codex.py",
+              "minime/collector/adapters/agents/grok_build.py",
               "minime/collector/adapters/agents/doubao.py",
               "minime/web/index.html",
               "minime/docs/brand/logo-dark.svg",

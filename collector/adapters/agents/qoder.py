@@ -4,9 +4,7 @@
   ~/Library/Application Support/com.qoder.app.stable/main.sqlite
     chat_sessions          会话（title / cwd / model / 时间 / deleted_at）
     chat_session_messages  消息（payload_json + role / sequence / turn_id）
-    turn_file_change_files  每轮改动文件（按 change_set 关联会话）
-
-采集粒度：会话级；消息正文从 payload_json 里提取，只保留纯文本。
+只采会话级元数据与 user/assistant 可见消息，不采每轮改动文件。
 Qoder 运行中也可以只读打开（WAL 会一并读取），不会修改原始数据。
 """
 import json
@@ -78,7 +76,7 @@ def _role(value):
         return "user"
     if s in ("assistant", "bot", "ai", "qoder"):
         return "assistant"
-    return "user"
+    return ""
 
 
 def parse_payload(payload_json, column_role=""):
@@ -226,7 +224,7 @@ class QoderAdapter(SourceAdapter):
                 continue
             seen.add(mid)
             role, text = parse_payload(item.get("payload_json"), item.get("role"))
-            if not text:
+            if role not in ("user", "assistant") or not text:
                 continue
             text = text[:MAX_MESSAGE_CHARS]
             if total + len(text) > MAX_SESSION_CHARS:
@@ -236,22 +234,8 @@ class QoderAdapter(SourceAdapter):
                              "ts": item.get("created_at")})
         return messages
 
-    def _files(self, db, session_id):
-        cols = _columns(db, "turn_file_change_files")
-        if not cols:
-            return []
-        try:
-            rows = db.execute("""
-                SELECT DISTINCT f.path FROM turn_file_change_files f
-                JOIN turn_file_change_sets s ON s.change_set_id=f.change_set_id
-                WHERE s.session_id=? ORDER BY f.path LIMIT 500""",
-                (session_id,)).fetchall()
-        except sqlite3.Error:
-            return []
-        return [r[0] for r in rows if r[0]]
-
     def collect(self):
-        sessions = messages = files = 0
+        sessions = messages = 0
         for path in self._databases():
             try:
                 db = _connect(path)
@@ -261,7 +245,6 @@ class QoderAdapter(SourceAdapter):
                 for info in self._sessions(db):
                     sid = str(info["session_id"])
                     msgs = self._messages(db, sid)
-                    changed = self._files(db, sid)
                     payload = {
                         "product": "qoder",
                         "session_id": sid,
@@ -271,18 +254,16 @@ class QoderAdapter(SourceAdapter):
                         "created_at": info.get("created_at"),
                         "updated_at": info.get("updated_at"),
                         "messages": msgs,
-                        "files": changed,
                     }
                     put_raw(self.conn, self.kind, f"qoder/{sid}",
                             json.dumps(payload, ensure_ascii=False).encode())
                     sessions += 1
                     messages += len(msgs)
-                    files += len(changed)
             except sqlite3.Error:
                 continue
             finally:
                 db.close()
-        return {"sessions": sessions, "messages": messages, "files": files}
+        return {"sessions": sessions, "messages": messages}
 
     def verify(self):
         n = self.conn.execute("SELECT COUNT(*) FROM raw_object WHERE kind=?",
