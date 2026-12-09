@@ -10,6 +10,8 @@
     obsidian.py   Obsidian vault
   agents/ AI 助手通道（其他 AI 客户端的本地会话）
     workbuddy.py  WorkBuddy / WorkBuddy AI
+    qoder.py      Qoder
+    codex.py      Codex
     doubao.py     豆包（Doubao）
 
 新增源：在对应通道目录下写一个模块并 @register，然后在该通道的

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 未发布
+
+### 新增
+
+- **Codex 本地会话采集**：自动发现 `CODEX_HOME` 或 `~/.codex/sessions` 下的 rollout JSONL，归档会话元数据及用户/助手可见文本；知识库只抽用户原话，不采 developer/system、reasoning、工具调用/结果和改动文件路径。
+
 ## v0.1.0rc20（2026-12-04）
 
 ### 破坏性变更

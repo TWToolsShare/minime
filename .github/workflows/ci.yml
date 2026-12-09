@@ -47,6 +47,7 @@ jobs:
               "minime/collector/adapters/trae/cloud.py",
               "minime/collector/adapters/agents/workbuddy.py",
               "minime/collector/adapters/agents/qoder.py",
+              "minime/collector/adapters/agents/codex.py",
               "minime/collector/adapters/agents/doubao.py",
               "minime/web/index.html",
               "minime/docs/brand/logo-dark.svg",

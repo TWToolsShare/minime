@@ -136,7 +136,7 @@ FIELDS = [
      "group": "向量检索（Embedding）", "label": "只过滤这些来源",
      "hint": "每行一个来源；留空则用默认：local_doc、obsidian、cloud_conversation、"
              "snapshot_turn、workbuddy_session、workbuddy_memory、qoder_session、"
-             "doubao_conversation"},
+             "codex_session、doubao_conversation"},
     # ---- 记忆同步
     {"key": "memory_sync.enabled", "env": "MINIME_MEMORY_SYNC", "type": "bool",
      "group": "记忆同步", "label": "启用 minime → mnemosyne 同步"},
@@ -199,6 +199,9 @@ FIELDS = [
      "group": "AI 助手数据源", "label": "Qoder 目录",
      "hint": "留空自动扫描 ~/Library/Application Support/com.qoder.app.stable（含 main.sqlite）；"
              "每行一个目录"},
+    {"key": "collect.codex.roots", "env": "", "type": "list",
+     "group": "AI 助手数据源", "label": "Codex 目录",
+     "hint": "留空自动扫描 CODEX_HOME 或 ~/.codex/sessions；每行一个目录"},
     # ---- 定时采集
     {"key": "schedule.enabled", "env": "", "type": "bool",
      "group": "定时采集", "label": "启用后台定时采集",
@@ -227,6 +230,7 @@ ADAPTER_INTERVALS = [
     ("obsidian", "Obsidian 笔记", 1800),
     ("workbuddy", "WorkBuddy 会话", 1800),
     ("qoder", "Qoder 会话", 1800),
+    ("codex", "Codex 会话", 1800),
     ("doubao", "豆包会话", 3600),
 ]
 def _dur(sec):

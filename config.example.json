@@ -47,6 +47,7 @@
       "workbuddy_session",
       "workbuddy_memory",
       "qoder_session",
+      "codex_session",
       "doubao_conversation"
     ]
   },
@@ -121,6 +122,10 @@
       "_note": "留空自动扫描 com.qoder.app.stable（含 main.sqlite）",
       "roots": []
     },
+    "codex": {
+      "_note": "留空自动扫描 CODEX_HOME 或 ~/.codex/sessions",
+      "roots": []
+    },
     "intervals": {
       "cloud_sessions": 300,
       "snapshot": 600,
@@ -131,6 +136,7 @@
       "obsidian": 1800,
       "workbuddy": 1800,
       "qoder": 1800,
+      "codex": 1800,
       "doubao": 3600,
       "_note": "各源采集周期（秒）。未到点直接跳过；失败按 ×2ⁿ 退避，最长 1 小时"
     }

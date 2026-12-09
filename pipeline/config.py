@@ -65,7 +65,7 @@ DEFAULTS = {
         "reclassify": True, "kind_min_score": 0.55,
         "sources": ["local_doc", "obsidian", "cloud_conversation", "snapshot_turn",
                     "workbuddy_session", "workbuddy_memory", "qoder_session",
-                    "doubao_conversation"],
+                    "codex_session", "doubao_conversation"],
     },
     "consolidate": {
         "enabled": True, "similarity": 0.88, "body_similarity": 0.85,
@@ -118,6 +118,10 @@ DEFAULTS = {
         },
         "qoder": {
             # 留空自动扫描 com.qoder.app.stable（含 main.sqlite）
+            "roots": [],
+        },
+        "codex": {
+            # 留空自动扫描 CODEX_HOME 或 ~/.codex/sessions
             "roots": [],
         },
         "intervals": {},

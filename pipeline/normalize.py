@@ -6,7 +6,8 @@
   3. cloud_messages                           —— 用户原话/决策，抽取 user 消息为 event/decision
   4. workbuddy_session / workbuddy_memory      —— WorkBuddy 的会话提问、长期记忆与身份
   5. qoder_session                            —— Qoder 的会话提问
-  6. doubao_conversation                      —— 豆包导出的会话提问与文档
+  6. codex_session                            —— Codex 的会话提问
+  7. doubao_conversation                      —— 豆包导出的会话提问与文档
 
 不做 LLM 调用：规则 + 结构抽取，保证任何环境都能跑。
 LLM 增强作为可选阶段（pipeline/llm_enrich.py）后置。
@@ -825,7 +826,16 @@ def ingest_obsidian(w):
 
 
 # ---------------------------------------------------------------- 7. AI 助手会话
-AGENT_LABELS = {"workbuddy_session": "WorkBuddy", "qoder_session": "Qoder"}
+AGENT_LABELS = {
+    "workbuddy_session": "WorkBuddy",
+    "qoder_session": "Qoder",
+    "codex_session": "Codex",
+}
+AGENT_TOPICS = {
+    "workbuddy_session": "workbuddy",
+    "qoder_session": "qoder",
+    "codex_session": "codex",
+}
 DECISION_MARKERS = ("按你建议", "就这样", "确定", "同意", "改成", "用这个", "继续处理",
                     "决定", "必须", "不要用", "选这个", "采用")
 
@@ -858,7 +868,7 @@ def _conversation_facets(w, proj, text, topic):
 
 
 def ingest_agent_sessions(w):
-    """WorkBuddy / Qoder 会话：用户提问 + 会话级摘要。
+    """WorkBuddy / Qoder / Codex 会话：用户提问 + 会话级摘要。
 
     只抽用户自己说过的话（助手回复容易变成闲聊噪音）；会话标题、工作区、
     模型与消息规模单独成一条摘要，保证“我在这个工作区做过什么”可被检索。
@@ -872,7 +882,7 @@ def ingest_agent_sessions(w):
         except (OSError, ValueError):
             continue
         product = data.get("product") or label.lower()
-        topic = "qoder" if label == "Qoder" else "workbuddy"
+        topic = AGENT_TOPICS[r["kind"]]
         sid = str(data.get("session_id") or r["source"])
         messages = data.get("messages") or []
         user_msgs = [m for m in messages if m.get("role") == "user"]

@@ -10,7 +10,7 @@
 
 <p align="center">Turn the work you do with AI into a second self you can always ask.</p>
 
-The decisions you made, the pitfalls you hit, and the conventions you set in Trae, Qoder, or WorkBuddy are scattered across chat logs. A few days later, they are hard to find again. minime collects those traces on your machine, turns them into searchable knowledge, and hands them back to AI through chat or MCP — so it answers with your past judgement instead of generic advice.
+The decisions you made, the pitfalls you hit, and the conventions you set in Trae, Codex, Qoder, or WorkBuddy are scattered across chat logs. A few days later, they are hard to find again. minime collects those traces on your machine, turns them into searchable knowledge, and hands them back to AI through chat or MCP — so it answers with your past judgement instead of generic advice.
 
 - **Read-only collection**: never modifies the data of the apps it reads
 - **Local-first**: your knowledge base, config, and logs stay on your own machine
@@ -148,6 +148,7 @@ Knowledge cited in a chat answer is also boosted automatically. That is the "get
 | **Obsidian** | Usually none | Vaults are discovered automatically; frontmatter, `[[wikilinks]]`, and `#tags` are supported |
 | **WorkBuddy / WorkBuddy AI** | None | Sessions, long-term memory, and filled-in identity files |
 | **Qoder** | None | Local sessions, message text, and per-turn changed files |
+| **Codex** | None | Local CLI / desktop sessions; raw archives keep visible user and assistant text, while the knowledge base extracts user input only |
 | **Doubao** | Required | Recommended: export JSON / Markdown to a fixed directory and set **Doubao export directory** in Settings |
 
 A few notes:
