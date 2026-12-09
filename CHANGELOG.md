@@ -1,11 +1,19 @@
 # 更新记录
 
-## 未发布
+## v0.1.0rc21（2026-12-09）
 
 ### 新增
 
 - **Codex / Grok Build 本地会话采集**：Codex 自动发现 `CODEX_HOME` 或 `~/.codex/sessions`；Grok Build（原 Cursor）只读 `state.vscdb` 的 composer/bubble。两者都只归档会话元数据及用户/助手可见文本，知识库只抽用户原话。
 - **会话采集口径统一**：Qoder、WorkBuddy、豆包会话和 Trae 云端会话只保留元数据与 user/assistant 消息；不采文件变动、diff、checkpoint、工具调用或结果。豆包 Markdown/TXT 导出继续作为独立文档源。
+
+### 变更
+
+- **会话知识来源**：raw 中保留 user/assistant 可见文本，知识清洗仍只抽用户原话，避免助手回复和工具事件污染检索。
+
+### 说明
+
+- 版本号 `0.1.0rc21` 对应 `v0.1.0-pre.21`。
 
 ## v0.1.0rc20（2026-12-04）
 
