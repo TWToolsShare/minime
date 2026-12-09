@@ -1,0 +1,23 @@
+{
+  "name": "minime",
+  "org": "",
+  "package": "",
+  "groupId": "",
+  "brand": "Minime",
+  "frontendName": "minime-pc-vue",
+  "port": 8089,
+  "db": "minime",
+  "capabilities": [],
+  "apiBaseUrl": "/hexa",
+  "hexaVersion": "0.1.0-alpha.16-e6c93d20-SNAPSHOT",
+  "projectVersion": "",
+  "linkFrontendPackages": "",
+  "e2e": {
+    "admin": true,
+    "site": true,
+    "screen": false,
+    "mobile": false
+  },
+  "pseudoProfiles": [],
+  "allowPrivateRepos": false
+}

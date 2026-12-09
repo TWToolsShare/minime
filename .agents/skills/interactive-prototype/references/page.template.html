@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面标题（替换为真实页面名）</title>
+  <!-- 本地资源：复制到站点 assets/，不得改用 CDN 或远程字体 -->
+  <link rel="stylesheet" href="../assets/prototype.css">
+</head>
+<!-- 每页根元素必须声明覆盖的用例（与 prototype.json 的 covers 一致） -->
+<body data-covers="UC-001">
+  <header class="page-header">
+    <h1>页面标题（替换为真实页面名）</h1>
+    <nav class="state-switch" aria-label="状态演示">
+      <button type="button" data-state="default">默认</button>
+      <button type="button" data-state="loading">加载中</button>
+      <button type="button" data-state="empty">空数据</button>
+      <button type="button" data-state="error">加载失败</button>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section data-panel="default">
+      <p>默认内容：替换为真实页面结构（列表 / 表单 / 详情）。</p>
+    </section>
+    <section data-panel="loading" hidden aria-live="polite">
+      <p>加载中…</p>
+    </section>
+    <section data-panel="empty" hidden>
+      <p>暂无数据</p>
+    </section>
+    <section data-panel="error" hidden>
+      <p>加载失败，请重试</p>
+    </section>
+  </main>
+
+  <!-- 状态切换脚本：本地文件，不依赖构建与外部网络 -->
+  <script src="../assets/prototype.js"></script>
+</body>
+</html>

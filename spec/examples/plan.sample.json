@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "revision": 1,
+  "planHash": "sha256:d8a2b18201ed7a1df4c7542a6b4417c7e4292a29ec00f258e8a088871da267d9",
+  "taskTypeVocabulary": "sha256:0a6ee54f7d031d9f887d22fd39512ecb0cb9d00ec17b93707a11767b3d698cb6",
+  "generatedAt": "2026-10-11T09:00:00Z",
+  "stories": [
+    {
+      "id": "Story-S01",
+      "title": "示例域：新增 Demo 记录",
+      "priority": "P0",
+      "depends_on": [],
+      "integration_test": {
+        "selector": "com.acme.demo.DemoApiIT",
+        "target": "server:app-demo"
+      },
+      "use_cases": [
+        {
+          "id": "UC-001",
+          "title": "创建 Demo 记录",
+          "acceptance": [
+            "GIVEN 合法 name/code WHEN 调用创建接口 THEN 返回新主键且落库",
+            "GIVEN 非法入参 WHEN 调用创建接口 THEN 返回参数校验失败"
+          ],
+          "unit_tests": [
+            {
+              "selector": "com.acme.demo.demo.service.CreateDemoServiceTest",
+              "target": "server:app-demo"
+            }
+          ],
+          "dev_tasks": [
+            {
+              "task_type": "domain-modeling",
+              "layer": "server-domain",
+              "desc": "定义 Demo 领域模型与 Mapper"
+            },
+            {
+              "task_type": "service-implementation",
+              "layer": "server-service",
+              "desc": "实现 CreateDemoService"
+            },
+            {
+              "task_type": "resource-implementation",
+              "layer": "server-infrastructure",
+              "desc": "暴露创建接口"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Story-S02",
+      "title": "示例页面：Demo 列表",
+      "priority": "P1",
+      "depends_on": [
+        "Story-S01"
+      ],
+      "integration_test": {
+        "selector": "frontend/src/constants/__tests__/index.spec.ts",
+        "target": "frontend"
+      },
+      "use_cases": [
+        {
+          "id": "UC-002",
+          "title": "查看 Demo 列表",
+          "acceptance": [
+            "GIVEN 已有记录 WHEN 打开列表页 THEN 表格渲染且分页可用"
+          ],
+          "unit_tests": [
+            {
+              "selector": "frontend/src/constants/__tests__/index.spec.ts",
+              "target": "frontend"
+            }
+          ],
+          "dev_tasks": [
+            {
+              "task_type": "page-dev",
+              "layer": "frontend-page",
+              "desc": "实现列表页面并联调接口"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

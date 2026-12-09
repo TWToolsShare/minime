@@ -42,6 +42,7 @@ Thumbs.db
 .trae/mcp.json
 .aoci/
 .weave-envs/
+.scaffold/backup/
 .scaffold/reports/
 runtime/
 .screenshots/
@@ -57,3 +58,5 @@ aoci.meta.txt
 .aoci-scope.json
 .trae/
 .gitattributes
+
+.codex/

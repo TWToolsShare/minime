@@ -1,0 +1,13 @@
+{
+  "agents": {
+    "default": {
+      "id": "default",
+      "name": "Default Agent",
+      "created_at": "2026-06-22T00:00:00Z",
+      "stage": "embryonic",
+      "experience_count": 0,
+      "success_count": 0
+    }
+  },
+  "current_agent_id": "default"
+}

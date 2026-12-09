@@ -1,0 +1,73 @@
+/* 原型站本地样式：零外部依赖，复制到站点 assets/ 后可直接被 pages/*.html 引用。 */
+:root {
+  --color-text: #1f2329;
+  --color-muted: #646a73;
+  --color-border: #dee0e3;
+  --color-bg: #ffffff;
+  --color-primary: #3370ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.state-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.state-switch button {
+  padding: 4px 12px;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.state-switch button:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.page-main {
+  padding: 24px;
+}
+
+[data-panel] {
+  padding: 16px;
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+}
+
+[data-panel][hidden] {
+  display: none;
+}
+
+[data-panel="empty"],
+[data-panel="error"] {
+  color: var(--color-muted);
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "description": "项目枚举单一来源。由需求阶段从 PRD 填充；02 原型、03 契约、04 前端常量只引用，不得各自收窄。",
+  "enums": {
+    "grade": [],
+    "textbook": [],
+    "subject": []
+  }
+}

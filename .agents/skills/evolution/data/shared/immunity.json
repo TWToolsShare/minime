@@ -1,0 +1,19 @@
+{
+  "immunity": [
+    {
+      "risk_pattern": "rm\\s+-rf\\s+/",
+      "action": "block",
+      "reason": "irreversible_destructive"
+    },
+    {
+      "risk_pattern": "DROP\\s+(TABLE|DATABASE)",
+      "action": "block",
+      "reason": "data_loss_risk"
+    },
+    {
+      "risk_pattern": "git\\s+push\\s+--force",
+      "action": "warn",
+      "reason": "force_push_risk"
+    }
+  ]
+}

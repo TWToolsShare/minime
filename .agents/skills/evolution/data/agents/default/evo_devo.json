@@ -1,0 +1,11 @@
+{
+  "stage": "embryonic",
+  "generation": 0,
+  "strategy_pool": [],
+  "stage_thresholds": {
+    "embryonic": 0,
+    "juvenile": 5,
+    "mature": 20,
+    "expert": 50
+  }
+}

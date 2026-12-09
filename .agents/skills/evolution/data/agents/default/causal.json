@@ -1,0 +1,10 @@
+{
+  "dag": {
+    "nodes": ["task_complexity", "output_detail", "user_satisfaction", "error_rate"],
+    "edges": []
+  },
+  "hypotheses": [],
+  "interventions": [],
+  "counterfactuals": [],
+  "confidence_score": {}
+}

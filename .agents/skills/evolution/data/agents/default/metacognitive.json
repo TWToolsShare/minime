@@ -1,0 +1,11 @@
+{
+  "exploration_rate": 0.15,
+  "learning_rate": 0.1,
+  "recent_outcomes": [],
+  "performance_trend": "stable",
+  "stagnation_counter": 0,
+  "last_mutation_generation": 0,
+  "health_score": 1.0,
+  "auto_tuning_log": [],
+  "intervention_history": []
+}

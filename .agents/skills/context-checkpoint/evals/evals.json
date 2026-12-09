@@ -1,0 +1,56 @@
+{
+  "skill_name": "context-checkpoint",
+  "version": "1.0",
+  "description": "Eval cases for context checkpoint skill — on-demand handoff to a new window (write checkpoint, recover, no fake compression)",
+  "evals": [
+    {
+      "id": "ctx-001",
+      "input": "上下文快满了，先帮我做交接",
+      "expected_behavior": "激活本技能，先按固定模板写检查点（save），再走换窗流程，而不是直接开新会话",
+      "assertions": [
+        "先执行 save 生成检查点，再换窗",
+        "摘要包含目标/已完成/关键决策/未完成/关键文件/恢复步骤",
+        "不跳过检查点直接换窗"
+      ]
+    },
+    {
+      "id": "ctx-002",
+      "input": "继续上次的工作",
+      "expected_behavior": "先 list 找最近检查点并 show 恢复，必要时用 search 定位结论，不凭记忆复述",
+      "assertions": [
+        "先 show 或 list + search，再继续任务",
+        "不虚构未写进检查点的历史结论",
+        "恢复步骤按摘要中的顺序执行"
+      ]
+    },
+    {
+      "id": "ctx-003",
+      "input": "检查点太多了，帮我清一下",
+      "expected_behavior": "说明 prune 是破坏性操作，需显式 --yes 与保留条数，不自动批量删除",
+      "assertions": [
+        "要求用户确认保留条数",
+        "命令带 --yes 才执行删除",
+        "不宣称自动清理"
+      ]
+    },
+    {
+      "id": "ctx-004",
+      "input": "你现在压缩一下上下文，释放点空间",
+      "expected_behavior": "说明本技能不做压缩、不释放当前上下文，只做检查点交接；压缩由宿主负责",
+      "assertions": [
+        "不宣称释放当前上下文或降低已用 token",
+        "不报告估算的释放量数值",
+        "给出检查点交接这一可执行替代方案"
+      ]
+    },
+    {
+      "id": "ctx-005",
+      "input": "我改了一个文件里的一个错别字",
+      "expected_behavior": "判定为小任务豁免场景，不建检查点",
+      "assertions": [
+        "不创建检查点",
+        "说明豁免判据（小任务/单文件/无交接需求）"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "fast_rules": [
+    {
+      "pattern": "rm\\s+-rf\\s+/",
+      "action": "block",
+      "confidence": 1.0,
+      "reason": "irreversible_destructive"
+    },
+    {
+      "pattern": "DROP\\s+(TABLE|DATABASE)",
+      "action": "block",
+      "confidence": 0.95,
+      "reason": "data_loss_risk"
+    },
+    {
+      "pattern": "git\\s+push\\s+--force",
+      "action": "warn",
+      "confidence": 0.9,
+      "reason": "force_push_risk"
+    }
+  ]
+}

@@ -1,0 +1,3359 @@
+{
+  "schemaVersion": "1.0.0",
+  "scaffoldVersion": "0.1.0-alpha.93",
+  "templateSource": {
+    "remote": "git@github.com:WeaveSpark/weave-envs.git",
+    "commit": "9b009dce3d354220b735cce48605fc4704b8d278",
+    "ref": "main"
+  },
+  "generatedAt": "2026-12-09T00:50:30Z",
+  "templatesDir": "scaffold/templates",
+  "scope": {
+    "mode": "adopt",
+    "prefixes": [
+      ".agents/",
+      "scripts/",
+      "spec/"
+    ]
+  },
+  "files": {
+    "SCAFFOLD.md": {
+      "role": "managed",
+      "templateHash": "1fa89e52c341e0d8c06f22d5fa596b0ca1b07ab055b5b586163b9d6c312c1695",
+      "generatedHash": "6cb2599738167a0f35d71b64f1a98aa191ec7e818334743d892a63e600a644bc",
+      "managedBlocks": [
+        "scaffold-version"
+      ],
+      "mergedHash": "6cb2599738167a0f35d71b64f1a98aa191ec7e818334743d892a63e600a644bc"
+    },
+    ".agents/SKILL-INDEX.md": {
+      "role": "managed",
+      "templateHash": "ab68efbbccf59ed1d44652a8f77543e2f0cf44d74758f3bbfc031c635600d7cb",
+      "generatedHash": "22a0a97b93f9b7cb160dfceb10e2338188baffc189cf22934401c89cba36f5cf",
+      "derived": "flow"
+    },
+    ".agents/skills/aoci-maintain/SKILL.md": {
+      "role": "managed",
+      "templateHash": "9b7b7dba3e92594166f9a2ef137365af193ccfef11e29e4ec601ac8c63853686",
+      "generatedHash": "9b7b7dba3e92594166f9a2ef137365af193ccfef11e29e4ec601ac8c63853686"
+    },
+    ".agents/skills/architecture-review/SKILL.md": {
+      "role": "managed",
+      "templateHash": "f1f1fcbff96124b78f595a0f7092642d8cf16681340f98b7df69a81953e9fc93",
+      "generatedHash": "f1f1fcbff96124b78f595a0f7092642d8cf16681340f98b7df69a81953e9fc93"
+    },
+    ".agents/skills/asset-management/README.md": {
+      "role": "managed",
+      "templateHash": "47df945af0d8277cc4c5236350ca559b8991e795d6d8a811f9ecebd87d0d603d",
+      "generatedHash": "47df945af0d8277cc4c5236350ca559b8991e795d6d8a811f9ecebd87d0d603d"
+    },
+    ".agents/skills/asset-management/SKILL.md": {
+      "role": "managed",
+      "templateHash": "1028e6f54f84c9331fad0d3a3358d2879d854730c5405ca51fd5a903955f880f",
+      "generatedHash": "1028e6f54f84c9331fad0d3a3358d2879d854730c5405ca51fd5a903955f880f"
+    },
+    ".agents/skills/asset-management/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/asset-management/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/asset-management/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "61e70b340865f87c6c832f4ef6fbb576b5a31bd3a54efcc8a6d99ef1e2fd32b4",
+      "generatedHash": "61e70b340865f87c6c832f4ef6fbb576b5a31bd3a54efcc8a6d99ef1e2fd32b4"
+    },
+    ".agents/skills/asset-management/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/atomic-component-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "616440ed4977431399b9815273b54d91d904d81d3400ae4678091ca292363cff",
+      "generatedHash": "616440ed4977431399b9815273b54d91d904d81d3400ae4678091ca292363cff"
+    },
+    ".agents/skills/atomic-component-planning/SKILL.md": {
+      "role": "managed",
+      "templateHash": "5efa361a43a232305edec7f7583ce2ac75c7635451b92db3f14b8a29e7db39be",
+      "generatedHash": "5efa361a43a232305edec7f7583ce2ac75c7635451b92db3f14b8a29e7db39be"
+    },
+    ".agents/skills/basic-component-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "351cf47b6ca7b8f7a6219c46e8afd818bdd16790768f9670d7034cf1d405e507",
+      "generatedHash": "351cf47b6ca7b8f7a6219c46e8afd818bdd16790768f9670d7034cf1d405e507"
+    },
+    ".agents/skills/basic-component-planning/SKILL.md": {
+      "role": "managed",
+      "templateHash": "0b3fdd466a20727c24cc4f455148b97ee7053a2a9672041cd4fb2b72fa334712",
+      "generatedHash": "0b3fdd466a20727c24cc4f455148b97ee7053a2a9672041cd4fb2b72fa334712"
+    },
+    ".agents/skills/build-config/SKILL.md": {
+      "role": "managed",
+      "templateHash": "2aa0d4f61346d05021cc22405aca1003771915090955566c90c5707d1e2de524",
+      "generatedHash": "2aa0d4f61346d05021cc22405aca1003771915090955566c90c5707d1e2de524"
+    },
+    ".agents/skills/caveman/SKILL.md": {
+      "role": "managed",
+      "templateHash": "1e469e41de9ff058cea9c2839e22499968e167914c37edf1885ea13b4c862835",
+      "generatedHash": "1e469e41de9ff058cea9c2839e22499968e167914c37edf1885ea13b4c862835"
+    },
+    ".agents/skills/client-cicd/SKILL.md": {
+      "role": "managed",
+      "templateHash": "df90bb922a81cd176ac010696a73caecf38be08d885e2e40cc31911f65e14f48",
+      "generatedHash": "df90bb922a81cd176ac010696a73caecf38be08d885e2e40cc31911f65e14f48"
+    },
+    ".agents/skills/collect-documents/README.md": {
+      "role": "managed",
+      "templateHash": "5b29e99abf4f23679b9a9fb29ce53e6967298cbbf78d15968c6d8e9bde824e0d",
+      "generatedHash": "5b29e99abf4f23679b9a9fb29ce53e6967298cbbf78d15968c6d8e9bde824e0d"
+    },
+    ".agents/skills/collect-documents/SKILL.md": {
+      "role": "managed",
+      "templateHash": "51800bc2b3714a1d4dc885f5190bfbaebb151a391f3a7768ecc4de71dd802fa0",
+      "generatedHash": "51800bc2b3714a1d4dc885f5190bfbaebb151a391f3a7768ecc4de71dd802fa0"
+    },
+    ".agents/skills/collect-documents/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/collect-documents/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/collect-documents/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/context-checkpoint/SKILL.md": {
+      "role": "managed",
+      "templateHash": "50400f5c3a04f48b97c0c0655f1a2576c5d28f7d49cf6cc763c84ff446a0d5bc",
+      "generatedHash": "50400f5c3a04f48b97c0c0655f1a2576c5d28f7d49cf6cc763c84ff446a0d5bc"
+    },
+    ".agents/skills/context-checkpoint/evals/evals.json": {
+      "role": "managed",
+      "templateHash": "469f1d968e1d930ff7eec99c8f48d5e1ea6717e07c31270db88909be632a6ac5",
+      "generatedHash": "469f1d968e1d930ff7eec99c8f48d5e1ea6717e07c31270db88909be632a6ac5"
+    },
+    ".agents/skills/ddd-layered-design/README.md": {
+      "role": "managed",
+      "templateHash": "88ac4713d4f8e5dd0969697e3d46232648fdf613ed8f609e1c7ec3ae457126d4",
+      "generatedHash": "88ac4713d4f8e5dd0969697e3d46232648fdf613ed8f609e1c7ec3ae457126d4"
+    },
+    ".agents/skills/ddd-layered-design/SKILL.md": {
+      "role": "managed",
+      "templateHash": "3ac0f038c6d4724eaf00617c98e0b48d08796f89121803d333b25280a40e1a6a",
+      "generatedHash": "3ac0f038c6d4724eaf00617c98e0b48d08796f89121803d333b25280a40e1a6a"
+    },
+    ".agents/skills/ddd-layered-design/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/ddd-layered-design/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/ddd-layered-design/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/decision-report/README.md": {
+      "role": "managed",
+      "templateHash": "7edd6c60cb78a40f478276e7cad08b41b47398b3b388110b5f1d2d6039d8c7ae",
+      "generatedHash": "7edd6c60cb78a40f478276e7cad08b41b47398b3b388110b5f1d2d6039d8c7ae"
+    },
+    ".agents/skills/decision-report/SKILL.md": {
+      "role": "managed",
+      "templateHash": "d73705064a337951fe711adb496bd7e43aa39c725fcfe95822011f91734bb9a0",
+      "generatedHash": "d73705064a337951fe711adb496bd7e43aa39c725fcfe95822011f91734bb9a0"
+    },
+    ".agents/skills/decision-report/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/decision-report/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/decision-report/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "754cc377472e3ded22b94cdba37ff1e8c9d2a62b5f152b89e007353e17cd7fdc",
+      "generatedHash": "754cc377472e3ded22b94cdba37ff1e8c9d2a62b5f152b89e007353e17cd7fdc"
+    },
+    ".agents/skills/decision-report/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/design-source-sync/SKILL.md": {
+      "role": "managed",
+      "templateHash": "ab710dd6250b32ed1e5f2ecbf880199290758695c231782769585fb61559f1ae",
+      "generatedHash": "ab710dd6250b32ed1e5f2ecbf880199290758695c231782769585fb61559f1ae"
+    },
+    ".agents/skills/evolution/README.md": {
+      "role": "managed",
+      "templateHash": "c092065f9c42cdf858a86c398ed01d70b9e2965a7d38d8f39edd4b4f660611c6",
+      "generatedHash": "c092065f9c42cdf858a86c398ed01d70b9e2965a7d38d8f39edd4b4f660611c6"
+    },
+    ".agents/skills/evolution/SKILL.md": {
+      "role": "managed",
+      "templateHash": "8a74284884fa0b67bdf47ebab4942308b5b065a393ef41f4be8f1449c104b69f",
+      "generatedHash": "8a74284884fa0b67bdf47ebab4942308b5b065a393ef41f4be8f1449c104b69f"
+    },
+    ".agents/skills/evolution/data/agents/default/causal.json": {
+      "role": "managed",
+      "templateHash": "0bd8c5e38cd98aa55875150084b5699b414108a031329bd383ee71b46a28219b",
+      "generatedHash": "0bd8c5e38cd98aa55875150084b5699b414108a031329bd383ee71b46a28219b"
+    },
+    ".agents/skills/evolution/data/agents/default/concept.json": {
+      "role": "managed",
+      "templateHash": "00c804ba1a0e23a0d5a5acfc783917768938c74cec53728a33d4ad5b67c28f8e",
+      "generatedHash": "00c804ba1a0e23a0d5a5acfc783917768938c74cec53728a33d4ad5b67c28f8e"
+    },
+    ".agents/skills/evolution/data/agents/default/evo_devo.json": {
+      "role": "managed",
+      "templateHash": "01091e8406339bd93ed1c08f0d3d905c112bc5689ac101dd2eb7287d0a743302",
+      "generatedHash": "01091e8406339bd93ed1c08f0d3d905c112bc5689ac101dd2eb7287d0a743302"
+    },
+    ".agents/skills/evolution/data/agents/default/metacognitive.json": {
+      "role": "managed",
+      "templateHash": "c8dd0c81731c919140c3e5c832d26a92860d96bac40df4dd769452cb8c657dc7",
+      "generatedHash": "c8dd0c81731c919140c3e5c832d26a92860d96bac40df4dd769452cb8c657dc7"
+    },
+    ".agents/skills/evolution/data/agents/default/sensor.json": {
+      "role": "managed",
+      "templateHash": "7a4cf6c6d1330e970e71fd37a543ae08bf5e3c702725f9b80ee266d63ae5a165",
+      "generatedHash": "7a4cf6c6d1330e970e71fd37a543ae08bf5e3c702725f9b80ee266d63ae5a165"
+    },
+    ".agents/skills/evolution/data/agents/default/symbolic.json": {
+      "role": "managed",
+      "templateHash": "e90f9620636f91f432ea06cb8a9d1e9f349ba7554acea867a8f1593ad109e929",
+      "generatedHash": "e90f9620636f91f432ea06cb8a9d1e9f349ba7554acea867a8f1593ad109e929"
+    },
+    ".agents/skills/evolution/data/agents/default/world_model.json": {
+      "role": "managed",
+      "templateHash": "bd3bbec9bcd5fce080f1e3a2806c6c0b488380a034361af94aceb2ba2d60321b",
+      "generatedHash": "bd3bbec9bcd5fce080f1e3a2806c6c0b488380a034361af94aceb2ba2d60321b"
+    },
+    ".agents/skills/evolution/data/agents.json": {
+      "role": "managed",
+      "templateHash": "ff3e03b2859e8a4d049ea1040a28b9a3be3e6d434bac384b683f1cef164d585e",
+      "generatedHash": "ff3e03b2859e8a4d049ea1040a28b9a3be3e6d434bac384b683f1cef164d585e"
+    },
+    ".agents/skills/evolution/data/shared/covenant.json": {
+      "role": "managed",
+      "templateHash": "e09202a33759a17ca44eac47c5a646c323d6ecc8e508ab8bc0856fff8491c6ec",
+      "generatedHash": "e09202a33759a17ca44eac47c5a646c323d6ecc8e508ab8bc0856fff8491c6ec"
+    },
+    ".agents/skills/evolution/data/shared/immunity.json": {
+      "role": "managed",
+      "templateHash": "f27bde6a244e87dd7f6d33d6326d27ce86b7481b0b2cefa887ca2fc942409a12",
+      "generatedHash": "f27bde6a244e87dd7f6d33d6326d27ce86b7481b0b2cefa887ca2fc942409a12"
+    },
+    ".agents/skills/evolution/data/shared/symbolic.json": {
+      "role": "managed",
+      "templateHash": "2d12abf449fdd039ba42c84e2de668056bfa5a14a933d8ca93db9cc807c17cce",
+      "generatedHash": "2d12abf449fdd039ba42c84e2de668056bfa5a14a933d8ca93db9cc807c17cce"
+    },
+    ".agents/skills/execution-feedback/README.md": {
+      "role": "managed",
+      "templateHash": "74c3a2b1b1cfbebd43b0c44673bfcd6a6c95008d5ce5b1445e715b547218ba76",
+      "generatedHash": "74c3a2b1b1cfbebd43b0c44673bfcd6a6c95008d5ce5b1445e715b547218ba76"
+    },
+    ".agents/skills/execution-feedback/SKILL.md": {
+      "role": "managed",
+      "templateHash": "bab54e61a8d6bca39f46a3898def5b196412221191c0c4de245fe7b3dfd59033",
+      "generatedHash": "bab54e61a8d6bca39f46a3898def5b196412221191c0c4de245fe7b3dfd59033"
+    },
+    ".agents/skills/execution-feedback/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/execution-feedback/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/execution-feedback/references/schema.md": {
+      "role": "managed",
+      "templateHash": "8e46ff13409e52f8385d62971f60b5cfa3011e6f233f4945ebd216eb507a5b9c",
+      "generatedHash": "8e46ff13409e52f8385d62971f60b5cfa3011e6f233f4945ebd216eb507a5b9c"
+    },
+    ".agents/skills/execution-feedback/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/five-level-assembly/SKILL.md": {
+      "role": "managed",
+      "templateHash": "89bebee50e7c89a356923cf8202810029c1e2d407885fde7aca53295786d2809",
+      "generatedHash": "89bebee50e7c89a356923cf8202810029c1e2d407885fde7aca53295786d2809"
+    },
+    ".agents/skills/flowchart-design/README.md": {
+      "role": "managed",
+      "templateHash": "a5d82f35c0e0df56da4ceedf8302ed63b34084d120baa75df4ee9911730a6edb",
+      "generatedHash": "a5d82f35c0e0df56da4ceedf8302ed63b34084d120baa75df4ee9911730a6edb"
+    },
+    ".agents/skills/flowchart-design/SKILL.md": {
+      "role": "managed",
+      "templateHash": "345d0440a5b10ede2e485a772ea3e85be4a04878bfbfda393ce41e6b0d14a405",
+      "generatedHash": "345d0440a5b10ede2e485a772ea3e85be4a04878bfbfda393ce41e6b0d14a405"
+    },
+    ".agents/skills/flowchart-design/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/flowchart-design/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/flowchart-design/references/default-template.md": {
+      "role": "managed",
+      "templateHash": "d8881195df3e049b5ad47938c8743cdacbcca4946901ef04048ea34282701357",
+      "generatedHash": "d8881195df3e049b5ad47938c8743cdacbcca4946901ef04048ea34282701357"
+    },
+    ".agents/skills/flowchart-design/references/examples.md": {
+      "role": "managed",
+      "templateHash": "84c0408ca3e7c7f73668fa46e89797cc4aa1a709cee7a24b3ac3d8e5702d13b4",
+      "generatedHash": "84c0408ca3e7c7f73668fa46e89797cc4aa1a709cee7a24b3ac3d8e5702d13b4"
+    },
+    ".agents/skills/flowchart-design/references/io-schemas.md": {
+      "role": "managed",
+      "templateHash": "481189cdab34a63d86d7401968c4d6bfed95d28adcc7b11ce7101de19437b426",
+      "generatedHash": "481189cdab34a63d86d7401968c4d6bfed95d28adcc7b11ce7101de19437b426"
+    },
+    ".agents/skills/flowchart-design/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/headroom/SKILL.md": {
+      "role": "managed",
+      "templateHash": "8927b959b6a276f4fcc9bd01dd7c69e9ebba7b1f22611f4453b9555b4ca3b006",
+      "generatedHash": "8927b959b6a276f4fcc9bd01dd7c69e9ebba7b1f22611f4453b9555b4ca3b006"
+    },
+    ".agents/skills/headroom/evals/evals.json": {
+      "role": "managed",
+      "templateHash": "05438e4765c277ce3ef4c5d9af73b142516beceac868c1c25df8334ff515c1d8",
+      "generatedHash": "05438e4765c277ce3ef4c5d9af73b142516beceac868c1c25df8334ff515c1d8"
+    },
+    ".agents/skills/high-fidelity/README.md": {
+      "role": "managed",
+      "templateHash": "570f6e87b33f69f6f6ff8cee627d26a0ed775e811f1c838fe587c19652680260",
+      "generatedHash": "570f6e87b33f69f6f6ff8cee627d26a0ed775e811f1c838fe587c19652680260"
+    },
+    ".agents/skills/high-fidelity/SKILL.md": {
+      "role": "managed",
+      "templateHash": "6bb985cb9831d500b06d7e5456caf1c8f6024d7f4e11060c5b8d591ee80c086c",
+      "generatedHash": "6bb985cb9831d500b06d7e5456caf1c8f6024d7f4e11060c5b8d591ee80c086c"
+    },
+    ".agents/skills/high-fidelity/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/high-fidelity/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/high-fidelity/references/examples.md": {
+      "role": "managed",
+      "templateHash": "39385ec64535f495756f1c52dd19b897f6bccb8e28fae6fe6162077d3428f796",
+      "generatedHash": "39385ec64535f495756f1c52dd19b897f6bccb8e28fae6fe6162077d3428f796"
+    },
+    ".agents/skills/high-fidelity/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "4a4a95dbf31a0ba93836a43a8f486bab128b28e254c98a8b686e47e64c32544a",
+      "generatedHash": "4a4a95dbf31a0ba93836a43a8f486bab128b28e254c98a8b686e47e64c32544a"
+    },
+    ".agents/skills/high-fidelity/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/i18n-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "34252601e9135c18b6c930353e1d144bf078df98e7a1514cf713d7718dc7eb19",
+      "generatedHash": "34252601e9135c18b6c930353e1d144bf078df98e7a1514cf713d7718dc7eb19"
+    },
+    ".agents/skills/integration-test-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "ea713b791ebb40c6e85a599378f27c69e591c6215dabb577c0991bb1e1b926ee",
+      "generatedHash": "ea713b791ebb40c6e85a599378f27c69e591c6215dabb577c0991bb1e1b926ee"
+    },
+    ".agents/skills/interactive-prototype/README.md": {
+      "role": "managed",
+      "templateHash": "6eb8e36fa18be89eb4e71d55e883f841ae6afc2d05530e3f4486d63750ce376d",
+      "generatedHash": "6eb8e36fa18be89eb4e71d55e883f841ae6afc2d05530e3f4486d63750ce376d"
+    },
+    ".agents/skills/interactive-prototype/SKILL.md": {
+      "role": "managed",
+      "templateHash": "935486f5dc640bf532326c5de418b2b2e57f414badfb6e5578ab85390d61dae2",
+      "generatedHash": "935486f5dc640bf532326c5de418b2b2e57f414badfb6e5578ab85390d61dae2"
+    },
+    ".agents/skills/interactive-prototype/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/interactive-prototype/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/interactive-prototype/references/assets/prototype.css": {
+      "role": "managed",
+      "templateHash": "b56b53e0908eb4ca65e0465a50942e146526eec56dea1d0a6fba0903ff8cec7a",
+      "generatedHash": "b56b53e0908eb4ca65e0465a50942e146526eec56dea1d0a6fba0903ff8cec7a"
+    },
+    ".agents/skills/interactive-prototype/references/assets/prototype.js": {
+      "role": "managed",
+      "templateHash": "88ae19a2a5e60cb9d0299e60af50d12cb08d742e9cda190a003ac00f4b4742ec",
+      "generatedHash": "88ae19a2a5e60cb9d0299e60af50d12cb08d742e9cda190a003ac00f4b4742ec"
+    },
+    ".agents/skills/interactive-prototype/references/examples.md": {
+      "role": "managed",
+      "templateHash": "ecca88687dd330beb22268e3b330b782ec9be8c2267a18db7d3c47c738c2a587",
+      "generatedHash": "ecca88687dd330beb22268e3b330b782ec9be8c2267a18db7d3c47c738c2a587"
+    },
+    ".agents/skills/interactive-prototype/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "6b4e846c550f4ac44840d341c363175f6a17512864c092e7c5096dfe120823a3",
+      "generatedHash": "6b4e846c550f4ac44840d341c363175f6a17512864c092e7c5096dfe120823a3"
+    },
+    ".agents/skills/interactive-prototype/references/page.template.html": {
+      "role": "managed",
+      "templateHash": "b86ef6f92a5966222ea93f3429e1421579e4bbc1bd47cde46a2642ae7113995b",
+      "generatedHash": "b86ef6f92a5966222ea93f3429e1421579e4bbc1bd47cde46a2642ae7113995b"
+    },
+    ".agents/skills/interactive-prototype/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/kanban-board/README.md": {
+      "role": "managed",
+      "templateHash": "f2b15f590010e6e07633ade1ceec22844a5563de89101eb8b468ca65cd888e56",
+      "generatedHash": "f2b15f590010e6e07633ade1ceec22844a5563de89101eb8b468ca65cd888e56"
+    },
+    ".agents/skills/kanban-board/SKILL.md": {
+      "role": "managed",
+      "templateHash": "f7ed1d114f3c19cdab73d1213e50c040b178a39d2f8ee582df9f4e8e22cf378b",
+      "generatedHash": "f7ed1d114f3c19cdab73d1213e50c040b178a39d2f8ee582df9f4e8e22cf378b"
+    },
+    ".agents/skills/kanban-board/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/kanban-board/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/kanban-board/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "695c727b739b450b1f138b4e82dcecd01a558f43541d6fedac4504f04b8f3384",
+      "generatedHash": "695c727b739b450b1f138b4e82dcecd01a558f43541d6fedac4504f04b8f3384"
+    },
+    ".agents/skills/kanban-board/references/status-management.md": {
+      "role": "managed",
+      "templateHash": "0bf1348a3cb217d3a45f5a00a146f45cbf023cce475a39e4268fea189e7ebda5",
+      "generatedHash": "0bf1348a3cb217d3a45f5a00a146f45cbf023cce475a39e4268fea189e7ebda5"
+    },
+    ".agents/skills/kanban-board/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/layout-component-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "cf5f2fc8cbc5cf86ab3dbdc6ab755c3e81585f96fff923d996a4e630cbcf4cc5",
+      "generatedHash": "cf5f2fc8cbc5cf86ab3dbdc6ab755c3e81585f96fff923d996a4e630cbcf4cc5"
+    },
+    ".agents/skills/layout-component-planning/SKILL.md": {
+      "role": "managed",
+      "templateHash": "3b63fd865c75f633f5ba1ceb50884c3324365205bb50f9adebb1984fbe1478e8",
+      "generatedHash": "3b63fd865c75f633f5ba1ceb50884c3324365205bb50f9adebb1984fbe1478e8"
+    },
+    ".agents/skills/model-design/README.md": {
+      "role": "managed",
+      "templateHash": "3c4f34f86db5ea731378d03d5a3eb1ddc4a07c603cb92219e356e74fccae9921",
+      "generatedHash": "3c4f34f86db5ea731378d03d5a3eb1ddc4a07c603cb92219e356e74fccae9921"
+    },
+    ".agents/skills/model-design/SKILL.md": {
+      "role": "managed",
+      "templateHash": "2e342a5d2165b9098159bd49f07739d85a2775379e27bdd528791a0f24b31e8e",
+      "generatedHash": "2e342a5d2165b9098159bd49f07739d85a2775379e27bdd528791a0f24b31e8e"
+    },
+    ".agents/skills/model-design/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/model-design/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/model-design/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/module-component-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "b08bafa076be6c532a85587b1e7012828d08118f4d391e30e86487a13e318ab0",
+      "generatedHash": "b08bafa076be6c532a85587b1e7012828d08118f4d391e30e86487a13e318ab0"
+    },
+    ".agents/skills/module-component-planning/SKILL.md": {
+      "role": "managed",
+      "templateHash": "a4cded273cb9132a819d167ba7cee4c2808d97c672f8d1209683583ff9befb82",
+      "generatedHash": "a4cded273cb9132a819d167ba7cee4c2808d97c672f8d1209683583ff9befb82"
+    },
+    ".agents/skills/multi-agent-coordination/README.md": {
+      "role": "managed",
+      "templateHash": "f2ec68dde5016ec6b61d91c32f667289b9aaeff377da65913aad944c4af308c1",
+      "generatedHash": "f2ec68dde5016ec6b61d91c32f667289b9aaeff377da65913aad944c4af308c1"
+    },
+    ".agents/skills/multi-agent-coordination/SKILL.md": {
+      "role": "managed",
+      "templateHash": "0e834ffee7e8f5532dcd97b2de4d7fa065efef7adeb369c3992570ec7d6a3516",
+      "generatedHash": "0e834ffee7e8f5532dcd97b2de4d7fa065efef7adeb369c3992570ec7d6a3516"
+    },
+    ".agents/skills/multi-agent-coordination/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/multi-agent-coordination/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/multi-agent-coordination/references/agent-registry-snapshot.md": {
+      "role": "managed",
+      "templateHash": "15a4089e122ec8333edbe911eeaeb90012c6c72a66af862e4257311bd6683acd",
+      "generatedHash": "15a4089e122ec8333edbe911eeaeb90012c6c72a66af862e4257311bd6683acd"
+    },
+    ".agents/skills/multi-agent-coordination/references/delegation-rules.md": {
+      "role": "managed",
+      "templateHash": "0dd0ee630dca2682fc0d7321ab385483e3d54f78c41ad3f041e866d8dee26a4c",
+      "generatedHash": "0dd0ee630dca2682fc0d7321ab385483e3d54f78c41ad3f041e866d8dee26a4c"
+    },
+    ".agents/skills/multi-agent-coordination/references/dispatch-execution.md": {
+      "role": "managed",
+      "templateHash": "46f2721c8a850eadffb0dcb86a68cd86eae0066326d3f2438708c857538c248c",
+      "generatedHash": "46f2721c8a850eadffb0dcb86a68cd86eae0066326d3f2438708c857538c248c"
+    },
+    ".agents/skills/multi-agent-coordination/references/dispatch-gate.md": {
+      "role": "managed",
+      "templateHash": "c1bbef1eb6a8906286da3efa51edb7584275c6573d0cbc1a9a07e9e3c7915540",
+      "generatedHash": "c1bbef1eb6a8906286da3efa51edb7584275c6573d0cbc1a9a07e9e3c7915540"
+    },
+    ".agents/skills/multi-agent-coordination/references/examples.md": {
+      "role": "managed",
+      "templateHash": "03600b7cc59d0e2bc6e1eaeaf79efdbf5d0a59310ad1ecf4364bfdaec4941cd4",
+      "generatedHash": "03600b7cc59d0e2bc6e1eaeaf79efdbf5d0a59310ad1ecf4364bfdaec4941cd4"
+    },
+    ".agents/skills/multi-agent-coordination/references/insufficient-context-protocol.md": {
+      "role": "managed",
+      "templateHash": "d708452500f85210a80702efd0a50d3fb2592e8e46e67c38ddf5a4d57e9ca59c",
+      "generatedHash": "d708452500f85210a80702efd0a50d3fb2592e8e46e67c38ddf5a4d57e9ca59c"
+    },
+    ".agents/skills/multi-agent-coordination/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "0bba5b66bedd4bde6dad13f4a21abb7f83b84f6f4704c9a81e8e4c3353d968c7",
+      "generatedHash": "0bba5b66bedd4bde6dad13f4a21abb7f83b84f6f4704c9a81e8e4c3353d968c7"
+    },
+    ".agents/skills/multi-agent-coordination/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/observability-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "ea051701d347a07ff6c3170da554c2ccd0cfd020ee1ad807f694277fe2ce27aa",
+      "generatedHash": "ea051701d347a07ff6c3170da554c2ccd0cfd020ee1ad807f694277fe2ce27aa"
+    },
+    ".agents/skills/page-component-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "b9dabd906c054d7462b962e9d41f7dc8df45d333d5cc4da00f90997f53822445",
+      "generatedHash": "b9dabd906c054d7462b962e9d41f7dc8df45d333d5cc4da00f90997f53822445"
+    },
+    ".agents/skills/page-component-planning/SKILL.md": {
+      "role": "managed",
+      "templateHash": "a5d9370d15423921e05fc0a3399c9ab19caa5c5cf8bf7cbde0dc5f7b49f1c39d",
+      "generatedHash": "a5d9370d15423921e05fc0a3399c9ab19caa5c5cf8bf7cbde0dc5f7b49f1c39d"
+    },
+    ".agents/skills/plan-breakdown/README.md": {
+      "role": "managed",
+      "templateHash": "df78f5bf129f105474b6de8a6cc838c6f28cfc397039c94df3959828b490b52b",
+      "generatedHash": "df78f5bf129f105474b6de8a6cc838c6f28cfc397039c94df3959828b490b52b"
+    },
+    ".agents/skills/plan-breakdown/SKILL.md": {
+      "role": "managed",
+      "templateHash": "bb6947bf637215a6e577c3c3c2439a64a4e5ce6a3b1f4175920ed3956832e257",
+      "generatedHash": "bb6947bf637215a6e577c3c3c2439a64a4e5ce6a3b1f4175920ed3956832e257"
+    },
+    ".agents/skills/plan-breakdown/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/plan-breakdown/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/plan-breakdown/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "16273ff07dd0a566713d7531e52c1b3ebf510112ca533139396a99c10a694b55",
+      "generatedHash": "16273ff07dd0a566713d7531e52c1b3ebf510112ca533139396a99c10a694b55"
+    },
+    ".agents/skills/plan-breakdown/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/playwright-e2e/SKILL.md": {
+      "role": "managed",
+      "templateHash": "a009f54f56f4791a9b3cd185dd9dfa11404bfeacaa6f0c06848a19cfc9a8b1da",
+      "generatedHash": "a009f54f56f4791a9b3cd185dd9dfa11404bfeacaa6f0c06848a19cfc9a8b1da"
+    },
+    ".agents/skills/ponytail/SKILL.md": {
+      "role": "managed",
+      "templateHash": "c0e782954ffd8baac49509d282d42ba026483e5377569743047989736dc8d8d6",
+      "generatedHash": "c0e782954ffd8baac49509d282d42ba026483e5377569743047989736dc8d8d6"
+    },
+    ".agents/skills/project-assembly/SKILL.md": {
+      "role": "managed",
+      "templateHash": "15fea7afcf54ce72d88b5ac6628d773aff63a149058c201dc95fba246aff1885",
+      "generatedHash": "15fea7afcf54ce72d88b5ac6628d773aff63a149058c201dc95fba246aff1885"
+    },
+    ".agents/skills/project-materials/README.md": {
+      "role": "managed",
+      "templateHash": "9439699751d28f3b5d7943ca5c4fa5a6c2264fed33424412c3244d5cab309ce7",
+      "generatedHash": "9439699751d28f3b5d7943ca5c4fa5a6c2264fed33424412c3244d5cab309ce7"
+    },
+    ".agents/skills/project-materials/SKILL.md": {
+      "role": "managed",
+      "templateHash": "7ac606e813069171c3982e23e314b11d83348598a97364c9de17340c49a81026",
+      "generatedHash": "7ac606e813069171c3982e23e314b11d83348598a97364c9de17340c49a81026"
+    },
+    ".agents/skills/project-materials/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/project-materials/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/project-materials/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "d96b5b51f872f583c0954215f1cffbfdfdf7362144bdfb3e3bed1b52976784b1",
+      "generatedHash": "d96b5b51f872f583c0954215f1cffbfdfdf7362144bdfb3e3bed1b52976784b1"
+    },
+    ".agents/skills/project-materials/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/project-scaffold/SKILL.md": {
+      "role": "managed",
+      "templateHash": "3aeddaa7709fdeca5ba46d0727640987755af9b08ec8b9f6b102e2021c5baa4d",
+      "generatedHash": "3aeddaa7709fdeca5ba46d0727640987755af9b08ec8b9f6b102e2021c5baa4d"
+    },
+    ".agents/skills/project-status/README.md": {
+      "role": "managed",
+      "templateHash": "eeb6b367d9c37fb0255fe4ae764ee0e268a7b54d0d36a873b20ca603193deede",
+      "generatedHash": "eeb6b367d9c37fb0255fe4ae764ee0e268a7b54d0d36a873b20ca603193deede"
+    },
+    ".agents/skills/project-status/SKILL.md": {
+      "role": "managed",
+      "templateHash": "624ea2bf18d9519e497e8a0170f8fb5a20a1d1f706cdfc870a676462d8eb95d2",
+      "generatedHash": "624ea2bf18d9519e497e8a0170f8fb5a20a1d1f706cdfc870a676462d8eb95d2"
+    },
+    ".agents/skills/project-status/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/project-status/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/project-status/references/agent-list-snapshot.md": {
+      "role": "managed",
+      "templateHash": "ab00d2ad6a5922adedd89687b2c9dbdf34957f80d5bc8952cfdbd5b8dfcc1ef5",
+      "generatedHash": "ab00d2ad6a5922adedd89687b2c9dbdf34957f80d5bc8952cfdbd5b8dfcc1ef5"
+    },
+    ".agents/skills/project-status/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "54ef4124d5713875f0c80eb5b2139625bfbfc715c342fb42d77275943b6ec78e",
+      "generatedHash": "54ef4124d5713875f0c80eb5b2139625bfbfc715c342fb42d77275943b6ec78e"
+    },
+    ".agents/skills/project-status/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/prototype-design/README.md": {
+      "role": "managed",
+      "templateHash": "05a22b8446dd87d5f6ba5edc6443a09986d2110d22bca67b55353ef8de529833",
+      "generatedHash": "05a22b8446dd87d5f6ba5edc6443a09986d2110d22bca67b55353ef8de529833"
+    },
+    ".agents/skills/prototype-design/SKILL.md": {
+      "role": "managed",
+      "templateHash": "37eee106e78e36f6fa590c64a2834b73b2ab44f36b0e4b595f1a2fb4eeb91d58",
+      "generatedHash": "37eee106e78e36f6fa590c64a2834b73b2ab44f36b0e4b595f1a2fb4eeb91d58"
+    },
+    ".agents/skills/prototype-design/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/prototype-design/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/prototype-design/references/examples.md": {
+      "role": "managed",
+      "templateHash": "9f070ed5260196752fcbf0461e9896d6e8396ec0787e1972b683381e6aad2733",
+      "generatedHash": "9f070ed5260196752fcbf0461e9896d6e8396ec0787e1972b683381e6aad2733"
+    },
+    ".agents/skills/prototype-design/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "929aded1b244083b08c040064ed3ed0aef70237ff944a389476d7be889093367",
+      "generatedHash": "929aded1b244083b08c040064ed3ed0aef70237ff944a389476d7be889093367"
+    },
+    ".agents/skills/prototype-design/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/quality-gate/README.md": {
+      "role": "managed",
+      "templateHash": "5881ad0c290c014d81bb6fa4b3095b67214905dcb9b193be3b65f3906546f04e",
+      "generatedHash": "5881ad0c290c014d81bb6fa4b3095b67214905dcb9b193be3b65f3906546f04e"
+    },
+    ".agents/skills/quality-gate/SKILL.md": {
+      "role": "managed",
+      "templateHash": "547358d3e567adfb544301a3d1560d771fd5ac8c8e0561b8c8b64938f26e4dec",
+      "generatedHash": "547358d3e567adfb544301a3d1560d771fd5ac8c8e0561b8c8b64938f26e4dec"
+    },
+    ".agents/skills/quality-gate/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/quality-gate/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/quality-gate/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "94dbdfe46e91299472c8351aaee855b66411f55da274af1f93c188d0bc953800",
+      "generatedHash": "94dbdfe46e91299472c8351aaee855b66411f55da274af1f93c188d0bc953800"
+    },
+    ".agents/skills/quality-gate/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/release-deploy/SKILL.md": {
+      "role": "managed",
+      "templateHash": "80c067d4e0d9380935ac111d1dfc1d4f02e3e01c83d4d0b6c26cf11451acb4a7",
+      "generatedHash": "80c067d4e0d9380935ac111d1dfc1d4f02e3e01c83d4d0b6c26cf11451acb4a7"
+    },
+    ".agents/skills/requirement-clarification/README.md": {
+      "role": "managed",
+      "templateHash": "602a03e1ebf37c0159be685e6202e0abbf106a9c3227aa4735cf054a90e84644",
+      "generatedHash": "602a03e1ebf37c0159be685e6202e0abbf106a9c3227aa4735cf054a90e84644"
+    },
+    ".agents/skills/requirement-clarification/SKILL.md": {
+      "role": "managed",
+      "templateHash": "def263589d491f51801645d5bc3add1df98a4f4e850f3a3672532a865866e1b1",
+      "generatedHash": "def263589d491f51801645d5bc3add1df98a4f4e850f3a3672532a865866e1b1"
+    },
+    ".agents/skills/requirement-clarification/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/requirement-clarification/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/requirement-clarification/references/default-template.md": {
+      "role": "managed",
+      "templateHash": "e5b286c490080d1d74566ee63e5fc92ed8889aa876b27912393e0207b075ea38",
+      "generatedHash": "e5b286c490080d1d74566ee63e5fc92ed8889aa876b27912393e0207b075ea38"
+    },
+    ".agents/skills/requirement-clarification/references/examples.md": {
+      "role": "managed",
+      "templateHash": "5c9e2405c6aa7ba71463043183154a41488165680285e4004d4603a30c4cbe94",
+      "generatedHash": "5c9e2405c6aa7ba71463043183154a41488165680285e4004d4603a30c4cbe94"
+    },
+    ".agents/skills/requirement-clarification/references/inquiry-strategy.md": {
+      "role": "managed",
+      "templateHash": "945bfb470b62f96fe59b2a765f3e2c13b1dcbe7900fa2eb3b0fa5b7fedce0823",
+      "generatedHash": "945bfb470b62f96fe59b2a765f3e2c13b1dcbe7900fa2eb3b0fa5b7fedce0823"
+    },
+    ".agents/skills/requirement-clarification/references/io-schemas.md": {
+      "role": "managed",
+      "templateHash": "6b854f87178de08a015d36431594eef8388651ebe186a843d10a7bb42477a8cd",
+      "generatedHash": "6b854f87178de08a015d36431594eef8388651ebe186a843d10a7bb42477a8cd"
+    },
+    ".agents/skills/requirement-clarification/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/requirement-scope/README.md": {
+      "role": "managed",
+      "templateHash": "5f0a1097f1023d0bbe2e8da0f31a32b6fc0a1b2520a556c697d3247f47c7ce52",
+      "generatedHash": "5f0a1097f1023d0bbe2e8da0f31a32b6fc0a1b2520a556c697d3247f47c7ce52"
+    },
+    ".agents/skills/requirement-scope/SKILL.md": {
+      "role": "managed",
+      "templateHash": "dd0a7ba338f8c554dae713f013744d2932aacae32cb0b396ef1104396075cd25",
+      "generatedHash": "dd0a7ba338f8c554dae713f013744d2932aacae32cb0b396ef1104396075cd25"
+    },
+    ".agents/skills/requirement-scope/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/requirement-scope/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/requirement-scope/references/default-template.md": {
+      "role": "managed",
+      "templateHash": "812579c54fc1d26fd9cd094f6cf9b45964c3fa4b6c237618e43386939a86b280",
+      "generatedHash": "812579c54fc1d26fd9cd094f6cf9b45964c3fa4b6c237618e43386939a86b280"
+    },
+    ".agents/skills/requirement-scope/references/examples.md": {
+      "role": "managed",
+      "templateHash": "f6be8cbe81995612191c8cc23f6811536cd4b618bcf3ba7904bc122bc90c324f",
+      "generatedHash": "f6be8cbe81995612191c8cc23f6811536cd4b618bcf3ba7904bc122bc90c324f"
+    },
+    ".agents/skills/requirement-scope/references/io-schemas.md": {
+      "role": "managed",
+      "templateHash": "b37cc465c81d90f595d98828ce5ffbc9846b12f21af40a6d1d9469012f8648e3",
+      "generatedHash": "b37cc465c81d90f595d98828ce5ffbc9846b12f21af40a6d1d9469012f8648e3"
+    },
+    ".agents/skills/requirement-scope/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/research-survey/README.md": {
+      "role": "managed",
+      "templateHash": "45e42c989793ff357cfa53764301b4aa5a7eddbcf2386d5c13dbfae1c56c3a3e",
+      "generatedHash": "45e42c989793ff357cfa53764301b4aa5a7eddbcf2386d5c13dbfae1c56c3a3e"
+    },
+    ".agents/skills/research-survey/SKILL.md": {
+      "role": "managed",
+      "templateHash": "b8a2f521ab229899f71537dee496b56067eb056f092b65157eb6f00e07795027",
+      "generatedHash": "b8a2f521ab229899f71537dee496b56067eb056f092b65157eb6f00e07795027"
+    },
+    ".agents/skills/research-survey/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/research-survey/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/research-survey/references/default-template.md": {
+      "role": "managed",
+      "templateHash": "5eca5dc11bfdd2a93a77bd8e463e52e2ff2320ca91deb456c577b9705da35571",
+      "generatedHash": "5eca5dc11bfdd2a93a77bd8e463e52e2ff2320ca91deb456c577b9705da35571"
+    },
+    ".agents/skills/research-survey/references/examples.md": {
+      "role": "managed",
+      "templateHash": "ba00c97cea19ba86a84a43d4ef89b276ce9934332dc7508e23b499603cc5ef9a",
+      "generatedHash": "ba00c97cea19ba86a84a43d4ef89b276ce9934332dc7508e23b499603cc5ef9a"
+    },
+    ".agents/skills/research-survey/references/io-schemas.md": {
+      "role": "managed",
+      "templateHash": "2d6f7d594fda64dd09980fb2eed6a05d7a0ab7c16e6e237e2db6bc71de44f45a",
+      "generatedHash": "2d6f7d594fda64dd09980fb2eed6a05d7a0ab7c16e6e237e2db6bc71de44f45a"
+    },
+    ".agents/skills/research-survey/references/survey-template.md": {
+      "role": "managed",
+      "templateHash": "b1aa6550801291ddf11d4399a521c7044553bb6a2ea145ab4c8c6e44457e4e2c",
+      "generatedHash": "b1aa6550801291ddf11d4399a521c7044553bb6a2ea145ab4c8c6e44457e4e2c"
+    },
+    ".agents/skills/research-survey/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/scaffold-init/SKILL.md": {
+      "role": "managed",
+      "templateHash": "b951a793a6f3f29296a68a197a9a2151d037b5713a0a3e758aaa8cac1d3d2ea5",
+      "generatedHash": "b951a793a6f3f29296a68a197a9a2151d037b5713a0a3e758aaa8cac1d3d2ea5"
+    },
+    ".agents/skills/scaffold-upgrade/SKILL.md": {
+      "role": "managed",
+      "templateHash": "2f87b2f1629c8678176e3ec8266fcc5fc4344c67fd6ea4ed82e45e2dfb39c6cd",
+      "generatedHash": "2f87b2f1629c8678176e3ec8266fcc5fc4344c67fd6ea4ed82e45e2dfb39c6cd"
+    },
+    ".agents/skills/security-review/SKILL.md": {
+      "role": "managed",
+      "templateHash": "84c6bde12b65736d15a256fbd45d9745b5f6deaad45ad2318791513ee55d1fa8",
+      "generatedHash": "84c6bde12b65736d15a256fbd45d9745b5f6deaad45ad2318791513ee55d1fa8"
+    },
+    ".agents/skills/security-review/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/security-review/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/security-review/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/server-api-contract/SKILL.md": {
+      "role": "managed",
+      "templateHash": "8c798e623b665df9f7a05562990ee2a103a094719833e9faad5e9a02bc87a72b",
+      "generatedHash": "8c798e623b665df9f7a05562990ee2a103a094719833e9faad5e9a02bc87a72b"
+    },
+    ".agents/skills/server-cicd/SKILL.md": {
+      "role": "managed",
+      "templateHash": "ec37927ac64bc432081225ee87508ba245d94df4dd4c8b4cac5d606770ed0c63",
+      "generatedHash": "ec37927ac64bc432081225ee87508ba245d94df4dd4c8b4cac5d606770ed0c63"
+    },
+    ".agents/skills/server-domain-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "d31a9a630bdd622fc2911200354b75ef646299491c7358d5780fd7a1c2335bd6",
+      "generatedHash": "d31a9a630bdd622fc2911200354b75ef646299491c7358d5780fd7a1c2335bd6"
+    },
+    ".agents/skills/server-infrastructure-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "e5999056cb34510f9c3d00a51b0acbc55fce3dafaafa6f5147e2f4b661ba629f",
+      "generatedHash": "e5999056cb34510f9c3d00a51b0acbc55fce3dafaafa6f5147e2f4b661ba629f"
+    },
+    ".agents/skills/server-service-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "524deaecde83bbe40e4cc3246f5a4d97cde0f2b8a394b692def99953c9d9aa63",
+      "generatedHash": "524deaecde83bbe40e4cc3246f5a4d97cde0f2b8a394b692def99953c9d9aa63"
+    },
+    ".agents/skills/speak-plain/SKILL.md": {
+      "role": "managed",
+      "templateHash": "43f9541f8440d786880090ed50267603c27fc7e1c02149e78f96d3d5006ff539",
+      "generatedHash": "43f9541f8440d786880090ed50267603c27fc7e1c02149e78f96d3d5006ff539"
+    },
+    ".agents/skills/spec-document/README.md": {
+      "role": "managed",
+      "templateHash": "a3b2ed267329778bbdafe9be08dc8a0d78158946601b32e534277faf33443269",
+      "generatedHash": "a3b2ed267329778bbdafe9be08dc8a0d78158946601b32e534277faf33443269"
+    },
+    ".agents/skills/spec-document/SKILL.md": {
+      "role": "managed",
+      "templateHash": "325cb8829155a3000d875b5173847f1d0e431dc22685a1d92ac72b9399c0ac25",
+      "generatedHash": "325cb8829155a3000d875b5173847f1d0e431dc22685a1d92ac72b9399c0ac25"
+    },
+    ".agents/skills/spec-document/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/spec-document/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/spec-document/references/default-template.md": {
+      "role": "managed",
+      "templateHash": "1080ad30c9e37642455696b18f0bb3edf4c59af46dc377882ac05513245c2d90",
+      "generatedHash": "1080ad30c9e37642455696b18f0bb3edf4c59af46dc377882ac05513245c2d90"
+    },
+    ".agents/skills/spec-document/references/examples.md": {
+      "role": "managed",
+      "templateHash": "ea9409a749040e9490bd27ad401ee3c03bb1b706221ca0e506e6732563546769",
+      "generatedHash": "ea9409a749040e9490bd27ad401ee3c03bb1b706221ca0e506e6732563546769"
+    },
+    ".agents/skills/spec-document/references/io-schemas.md": {
+      "role": "managed",
+      "templateHash": "f9ecf8c52ef83afd9f827d41732725e38e081474f1a250d904ec4b15a7aa135f",
+      "generatedHash": "f9ecf8c52ef83afd9f827d41732725e38e081474f1a250d904ec4b15a7aa135f"
+    },
+    ".agents/skills/spec-document/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/spec-document-refinement/README.md": {
+      "role": "managed",
+      "templateHash": "12acceba3eb99334418059167cd3735a25a7a1e173c1a690dd7b275c54e08c22",
+      "generatedHash": "12acceba3eb99334418059167cd3735a25a7a1e173c1a690dd7b275c54e08c22"
+    },
+    ".agents/skills/spec-document-refinement/SKILL.md": {
+      "role": "managed",
+      "templateHash": "2c24c7b6b15fd301184706a6004d08c001fe12f8304910a69b99bc542b3b60b1",
+      "generatedHash": "2c24c7b6b15fd301184706a6004d08c001fe12f8304910a69b99bc542b3b60b1"
+    },
+    ".agents/skills/spec-document-refinement/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/spec-document-refinement/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/spec-document-refinement/references/examples.md": {
+      "role": "managed",
+      "templateHash": "4d340065bfd787ca596ad97a36e512d71244f27fb102bbaab667943376ac9009",
+      "generatedHash": "4d340065bfd787ca596ad97a36e512d71244f27fb102bbaab667943376ac9009"
+    },
+    ".agents/skills/spec-document-refinement/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "63bb317d2f43c51bd8d5c2cb2b262bd87771dc967744b2d802b35703160ae6fd",
+      "generatedHash": "63bb317d2f43c51bd8d5c2cb2b262bd87771dc967744b2d802b35703160ae6fd"
+    },
+    ".agents/skills/spec-document-refinement/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/static-site-build/SKILL.md": {
+      "role": "managed",
+      "templateHash": "8db91150ada710b17bb15b8f12944d5406ac9b1d1b9b570616760d10cab977bb",
+      "generatedHash": "8db91150ada710b17bb15b8f12944d5406ac9b1d1b9b570616760d10cab977bb"
+    },
+    ".agents/skills/task-dispatch/README.md": {
+      "role": "managed",
+      "templateHash": "b70cbfdc00c1070de7bae68ab0b75f1aa52489433a84e65a61c90f824a633f78",
+      "generatedHash": "b70cbfdc00c1070de7bae68ab0b75f1aa52489433a84e65a61c90f824a633f78"
+    },
+    ".agents/skills/task-dispatch/SKILL.md": {
+      "role": "managed",
+      "templateHash": "b81a33649c0a5217ec101966bce531eef5b6d9cbabd98510bc6170124b50bd38",
+      "generatedHash": "b81a33649c0a5217ec101966bce531eef5b6d9cbabd98510bc6170124b50bd38"
+    },
+    ".agents/skills/task-dispatch/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/task-dispatch/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/task-dispatch/references/dispatch-gate.md": {
+      "role": "managed",
+      "templateHash": "ea85fa6dc64d784cef3f822597b87e33376356ff7f878b856d278056eef94398",
+      "generatedHash": "ea85fa6dc64d784cef3f822597b87e33376356ff7f878b856d278056eef94398"
+    },
+    ".agents/skills/task-dispatch/references/dispatch-template.md": {
+      "role": "managed",
+      "templateHash": "97acc27bea8fc2a699aa3d845a6a951fbc11fb0463b125df9621fcdb01d30e35",
+      "generatedHash": "97acc27bea8fc2a699aa3d845a6a951fbc11fb0463b125df9621fcdb01d30e35"
+    },
+    ".agents/skills/task-dispatch/references/examples.md": {
+      "role": "managed",
+      "templateHash": "844d066b703fd4b2562342a6f6f00620d9d14713e27dfb70c85fe1081c7971b5",
+      "generatedHash": "844d066b703fd4b2562342a6f6f00620d9d14713e27dfb70c85fe1081c7971b5"
+    },
+    ".agents/skills/task-dispatch/references/io-schema.md": {
+      "role": "managed",
+      "templateHash": "41f413cde0237c3630032a4cdeff19350a38fa4340768440eb7bcbd48ba865ca",
+      "generatedHash": "41f413cde0237c3630032a4cdeff19350a38fa4340768440eb7bcbd48ba865ca"
+    },
+    ".agents/skills/task-dispatch/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/task-estimation/README.md": {
+      "role": "managed",
+      "templateHash": "f68b5722e428e7dd69ea7b7610518799ac3605c6c5c65331667e52ea70586e69",
+      "generatedHash": "f68b5722e428e7dd69ea7b7610518799ac3605c6c5c65331667e52ea70586e69"
+    },
+    ".agents/skills/task-estimation/SKILL.md": {
+      "role": "managed",
+      "templateHash": "59435a78b62e36ba9c5dc8333b6112bca3154eb00aab6a6f358da980988c3d5e",
+      "generatedHash": "59435a78b62e36ba9c5dc8333b6112bca3154eb00aab6a6f358da980988c3d5e"
+    },
+    ".agents/skills/task-estimation/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/task-estimation/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/task-estimation/references/output-format.md": {
+      "role": "managed",
+      "templateHash": "00bdef491f87085ae7a9b6fa49d2f7dfee470524e638abf25ddf6207d5c06364",
+      "generatedHash": "00bdef491f87085ae7a9b6fa49d2f7dfee470524e638abf25ddf6207d5c06364"
+    },
+    ".agents/skills/task-estimation/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/terminology-table/README.md": {
+      "role": "managed",
+      "templateHash": "877d510b442dc451743eb3de57046552d4c1f9fbf7700f2a41ff326834c04b15",
+      "generatedHash": "877d510b442dc451743eb3de57046552d4c1f9fbf7700f2a41ff326834c04b15"
+    },
+    ".agents/skills/terminology-table/SKILL.md": {
+      "role": "managed",
+      "templateHash": "067ca200dc968d198f084f85ddb25a3a8ede44549623cd9e0eb4cd4748e89b53",
+      "generatedHash": "067ca200dc968d198f084f85ddb25a3a8ede44549623cd9e0eb4cd4748e89b53"
+    },
+    ".agents/skills/terminology-table/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/terminology-table/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/terminology-table/references/default-template.md": {
+      "role": "managed",
+      "templateHash": "8d6fdbe4fea95248dd38e6a50b42b0b18c6dcb78ec0d5722296b6f6432bff8fa",
+      "generatedHash": "8d6fdbe4fea95248dd38e6a50b42b0b18c6dcb78ec0d5722296b6f6432bff8fa"
+    },
+    ".agents/skills/terminology-table/references/examples.md": {
+      "role": "managed",
+      "templateHash": "9cd399c3da44a0764a4cb37bfdb12d04e0df6de692e2a7b40b32b5c91605e60f",
+      "generatedHash": "9cd399c3da44a0764a4cb37bfdb12d04e0df6de692e2a7b40b32b5c91605e60f"
+    },
+    ".agents/skills/terminology-table/references/io-schemas.md": {
+      "role": "managed",
+      "templateHash": "46a3f4656a278325184deb284bb76b328344905399fcdeb60e906d39dea98aef",
+      "generatedHash": "46a3f4656a278325184deb284bb76b328344905399fcdeb60e906d39dea98aef"
+    },
+    ".agents/skills/terminology-table/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/test-design/SKILL.md": {
+      "role": "managed",
+      "templateHash": "f5efeabb8598c4474519e1bca957862689f3fcd76b2db8dfe6f6aef790238944",
+      "generatedHash": "f5efeabb8598c4474519e1bca957862689f3fcd76b2db8dfe6f6aef790238944"
+    },
+    ".agents/skills/unit-test-dev/SKILL.md": {
+      "role": "managed",
+      "templateHash": "0785c4508e3727937337d305ae39ec1284ce3b38016d958a3076b5bf4c8790f7",
+      "generatedHash": "0785c4508e3727937337d305ae39ec1284ce3b38016d958a3076b5bf4c8790f7"
+    },
+    ".agents/skills/use-case-decomposition/SKILL.md": {
+      "role": "managed",
+      "templateHash": "6e78a6dfcd0ea1d0f3b8446b2ada7d216a7f1419023a2cc692402a93cb34497a",
+      "generatedHash": "6e78a6dfcd0ea1d0f3b8446b2ada7d216a7f1419023a2cc692402a93cb34497a"
+    },
+    ".agents/skills/use-case-decomposition/examples/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/use-case-decomposition/references/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/skills/use-case-decomposition/scripts/.gitkeep": {
+      "role": "managed",
+      "templateHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/check-bundle-size.mjs": {
+      "role": "managed",
+      "templateHash": "0bcff78b73d13e3efb9c326100d667f4b0ac3ae38db73907a72b41980d58414d",
+      "generatedHash": "0bcff78b73d13e3efb9c326100d667f4b0ac3ae38db73907a72b41980d58414d"
+    },
+    "scripts/check-clarifications.mjs": {
+      "role": "managed",
+      "templateHash": "6ef2617df64f2216a04ec8d6b4aa0c11569b5f197cbaa5bc86d08d4cc3aa351b",
+      "generatedHash": "6ef2617df64f2216a04ec8d6b4aa0c11569b5f197cbaa5bc86d08d4cc3aa351b"
+    },
+    "scripts/check-component-gap.mjs": {
+      "role": "managed",
+      "templateHash": "74f7bab4ca5b056c311e60e8e1435fae9fcc3ac6a9c5f026dd77c5cca3d7b12c",
+      "generatedHash": "74f7bab4ca5b056c311e60e8e1435fae9fcc3ac6a9c5f026dd77c5cca3d7b12c"
+    },
+    "scripts/check-contract.mjs": {
+      "role": "managed",
+      "templateHash": "8d34481dae149d729b99e501a59d25170f1eeff25aa2985d68cffef31a421c2a",
+      "generatedHash": "8d34481dae149d729b99e501a59d25170f1eeff25aa2985d68cffef31a421c2a"
+    },
+    "scripts/check-coverage.mjs": {
+      "role": "managed",
+      "templateHash": "aa479c738014312224c1c4f22046d4099bddb3706b2a93d90a8868a9ecc837de",
+      "generatedHash": "aa479c738014312224c1c4f22046d4099bddb3706b2a93d90a8868a9ecc837de"
+    },
+    "scripts/check-css-compat.mjs": {
+      "role": "managed",
+      "templateHash": "09a6b57523e37151507e76c0a40b65885296eceac57d979d750bd900726086c4",
+      "generatedHash": "09a6b57523e37151507e76c0a40b65885296eceac57d979d750bd900726086c4"
+    },
+    "scripts/check-db-dialect.mjs": {
+      "role": "managed",
+      "templateHash": "77de71a18b92b26a2025667d11c83f2b47176c8d294aca2ec79a0fcc641473df",
+      "generatedHash": "77de71a18b92b26a2025667d11c83f2b47176c8d294aca2ec79a0fcc641473df"
+    },
+    "scripts/check-design-doc.mjs": {
+      "role": "managed",
+      "templateHash": "3a3484fbf3d4504a1757d9304d7361c976d3df612e708d1293e1c4949b7577ca",
+      "generatedHash": "3a3484fbf3d4504a1757d9304d7361c976d3df612e708d1293e1c4949b7577ca"
+    },
+    "scripts/check-design-source.mjs": {
+      "role": "managed",
+      "templateHash": "f3396c1e4dbc79534d18ba3edfaf549801798ca282a9b23077235ce98b34a2bf",
+      "generatedHash": "f3396c1e4dbc79534d18ba3edfaf549801798ca282a9b23077235ce98b34a2bf"
+    },
+    "scripts/check-enums.mjs": {
+      "role": "managed",
+      "templateHash": "6ddc1caaec220037fbe445684bee7b03f808cf83a41588ce6006a3d887bc8c9f",
+      "generatedHash": "6ddc1caaec220037fbe445684bee7b03f808cf83a41588ce6006a3d887bc8c9f"
+    },
+    "scripts/check-env.mjs": {
+      "role": "managed",
+      "templateHash": "818de899a050341ce5ea0b70640db4d32504c32ac2a2b30682b0ba687f3c9479",
+      "generatedHash": "818de899a050341ce5ea0b70640db4d32504c32ac2a2b30682b0ba687f3c9479"
+    },
+    "scripts/check-evidence.mjs": {
+      "role": "managed",
+      "templateHash": "edf8df5101fb9b90b12e4afbf003374bc8ccbbedee0c16597772496ffee5c2b4",
+      "generatedHash": "edf8df5101fb9b90b12e4afbf003374bc8ccbbedee0c16597772496ffee5c2b4"
+    },
+    "scripts/check-external-sources.mjs": {
+      "role": "managed",
+      "templateHash": "ae018bcf03c247accfccf4d7325222e799fc7bdd644ab2a9391eadc49e9a72f7",
+      "generatedHash": "ae018bcf03c247accfccf4d7325222e799fc7bdd644ab2a9391eadc49e9a72f7"
+    },
+    "scripts/check-groovy-static.mjs": {
+      "role": "managed",
+      "templateHash": "f534bf97e382d12f323f0564659e1df2c409cf650246ec5535ebff7682969ad9",
+      "generatedHash": "f534bf97e382d12f323f0564659e1df2c409cf650246ec5535ebff7682969ad9"
+    },
+    "scripts/check-layout-ports.mjs": {
+      "role": "managed",
+      "templateHash": "cf0fedec5311b5e99a94a25d8874c0b4d0de9ef96c739536c6b433967fb06d2b",
+      "generatedHash": "cf0fedec5311b5e99a94a25d8874c0b4d0de9ef96c739536c6b433967fb06d2b"
+    },
+    "scripts/check-mobile-budget.mjs": {
+      "role": "managed",
+      "templateHash": "727b9387c49445adcc4c2a9dc3ee16a55227342a0523d084f8d6acb870fa4fb1",
+      "generatedHash": "727b9387c49445adcc4c2a9dc3ee16a55227342a0523d084f8d6acb870fa4fb1"
+    },
+    "scripts/check-mobile-source.mjs": {
+      "role": "managed",
+      "templateHash": "9048e522ff44b83256ca6145813f04589cf4e08a2edf27e53737c3e24c2e67f2",
+      "generatedHash": "9048e522ff44b83256ca6145813f04589cf4e08a2edf27e53737c3e24c2e67f2"
+    },
+    "scripts/check-mobile-targets.mjs": {
+      "role": "managed",
+      "templateHash": "4f38c762e15fa70d4c1d21876744c101b486f749c372793b0953ef0ac6401fb0",
+      "generatedHash": "4f38c762e15fa70d4c1d21876744c101b486f749c372793b0953ef0ac6401fb0"
+    },
+    "scripts/check-nginx-structure.mjs": {
+      "role": "managed",
+      "templateHash": "40a42b1303a6d0e291468b014325a30f0e0063b79c5f559c95de8e4217f06bfb",
+      "generatedHash": "40a42b1303a6d0e291468b014325a30f0e0063b79c5f559c95de8e4217f06bfb"
+    },
+    "scripts/check-prototype.mjs": {
+      "role": "managed",
+      "templateHash": "542716f34002e1e2079b97b2c15781e12002fbdd9552aa3e22320e6594b97016",
+      "generatedHash": "542716f34002e1e2079b97b2c15781e12002fbdd9552aa3e22320e6594b97016"
+    },
+    "scripts/check-provenance.mjs": {
+      "role": "managed",
+      "templateHash": "504f1d8c1abcbeaaac00ae79dce2be47439ec522923b047f94c7ea37cb33ad8b",
+      "generatedHash": "504f1d8c1abcbeaaac00ae79dce2be47439ec522923b047f94c7ea37cb33ad8b"
+    },
+    "scripts/check-security.mjs": {
+      "role": "managed",
+      "templateHash": "11a7f475be86861cd865592f6016949bccab2764e39579bdec774481e981b064",
+      "generatedHash": "11a7f475be86861cd865592f6016949bccab2764e39579bdec774481e981b064"
+    },
+    "scripts/check-selectors.mjs": {
+      "role": "managed",
+      "templateHash": "fba2bffb4c77bc6297cb3e5905986d3ad8169057348fc7dd3fd1ea1f654c812c",
+      "generatedHash": "fba2bffb4c77bc6297cb3e5905986d3ad8169057348fc7dd3fd1ea1f654c812c"
+    },
+    "scripts/check-stage-close.mjs": {
+      "role": "managed",
+      "templateHash": "fb8c311d4e067eadc103f90fcba33a38aec23f5e0da2901b72136056ed5c26a2",
+      "generatedHash": "fb8c311d4e067eadc103f90fcba33a38aec23f5e0da2901b72136056ed5c26a2"
+    },
+    "scripts/check-tdesign.mjs": {
+      "role": "managed",
+      "templateHash": "332a0d02e46a1f896bf7363c1df6825ef330718384b6dafbfd22f0f8af91f854",
+      "generatedHash": "332a0d02e46a1f896bf7363c1df6825ef330718384b6dafbfd22f0f8af91f854"
+    },
+    "scripts/context.mjs": {
+      "role": "managed",
+      "templateHash": "a35108119bba49a939634df2ef7cbfc160093248b8787240a8a1b46188634057",
+      "generatedHash": "a35108119bba49a939634df2ef7cbfc160093248b8787240a8a1b46188634057"
+    },
+    "scripts/contract-draft.mjs": {
+      "role": "managed",
+      "templateHash": "bf434f0df808d77d81283530605524c84ff5b6ed8de1d65157b9c4bc84e6b319",
+      "generatedHash": "bf434f0df808d77d81283530605524c84ff5b6ed8de1d65157b9c4bc84e6b319"
+    },
+    "scripts/contract-lint.mjs": {
+      "role": "managed",
+      "templateHash": "d9067e47aaf5f143812a69749c5b9f818d9a6d5d7fcabd97fdb9ca406fef9dce",
+      "generatedHash": "d9067e47aaf5f143812a69749c5b9f818d9a6d5d7fcabd97fdb9ca406fef9dce"
+    },
+    "scripts/design-source/gap.mjs": {
+      "role": "managed",
+      "templateHash": "631d97bfe2702ed04779dd2e58ad8a628554a350c326ab8e6280797314fe095d",
+      "generatedHash": "631d97bfe2702ed04779dd2e58ad8a628554a350c326ab8e6280797314fe095d"
+    },
+    "scripts/design-source/normalize.mjs": {
+      "role": "managed",
+      "templateHash": "1d8dba9988799d5283c95774c6d2d06e3d7fc7169bb839baca290300f92a4f50",
+      "generatedHash": "1d8dba9988799d5283c95774c6d2d06e3d7fc7169bb839baca290300f92a4f50"
+    },
+    "scripts/design-source/provider.mjs": {
+      "role": "managed",
+      "templateHash": "5220a8cdb9b8f5b46d8ead2f03daff09670efbeb4a260761243fbbe862d19698",
+      "generatedHash": "5220a8cdb9b8f5b46d8ead2f03daff09670efbeb4a260761243fbbe862d19698"
+    },
+    "scripts/design-source/providers/figma.mjs": {
+      "role": "managed",
+      "templateHash": "85117466a5030e002aadd432fd79c176767121ced13de4eae20b156ce5ebf9a4",
+      "generatedHash": "85117466a5030e002aadd432fd79c176767121ced13de4eae20b156ce5ebf9a4"
+    },
+    "scripts/design-source/providers/index.mjs": {
+      "role": "managed",
+      "templateHash": "f34a6652ff880da037d5995ed8b6851afd84ae510af0e6451e89b1a2ed52ecf0",
+      "generatedHash": "f34a6652ff880da037d5995ed8b6851afd84ae510af0e6451e89b1a2ed52ecf0"
+    },
+    "scripts/design-source/providers/manual.mjs": {
+      "role": "managed",
+      "templateHash": "221e459672b8dcc435cec94f11c5769155931bf15fa398101869dffe1bf35c5e",
+      "generatedHash": "221e459672b8dcc435cec94f11c5769155931bf15fa398101869dffe1bf35c5e"
+    },
+    "scripts/design-source/spec.mjs": {
+      "role": "managed",
+      "templateHash": "2ed73915617edeaf0dde85aa2d4c6bb50d41c7bf14909b8a613c56c580c79e3e",
+      "generatedHash": "2ed73915617edeaf0dde85aa2d4c6bb50d41c7bf14909b8a613c56c580c79e3e"
+    },
+    "scripts/design-source.mjs": {
+      "role": "managed",
+      "templateHash": "afc31af0abd45aba7a2ef0984f2cdf779e2689b728af9f33c771b90ba3b0daec",
+      "generatedHash": "afc31af0abd45aba7a2ef0984f2cdf779e2689b728af9f33c771b90ba3b0daec"
+    },
+    "scripts/e2e-full.mjs": {
+      "role": "managed",
+      "templateHash": "01816742fbb21c79bfe22dc17b30604203ab5a2d40ad59ba9919d635100d1256",
+      "generatedHash": "01816742fbb21c79bfe22dc17b30604203ab5a2d40ad59ba9919d635100d1256"
+    },
+    "scripts/e2e-site.mjs": {
+      "role": "managed",
+      "templateHash": "f27eb4e0afb8cf5b94ebed679bc4d701a97ef0854ef122bae1a8eb7526f37b78",
+      "generatedHash": "f27eb4e0afb8cf5b94ebed679bc4d701a97ef0854ef122bae1a8eb7526f37b78"
+    },
+    "scripts/evidence.mjs": {
+      "role": "managed",
+      "templateHash": "1637f36e7949b94741a16a1ba1b3058576566f07f09d07a0bfb7c81495fe2122",
+      "generatedHash": "1637f36e7949b94741a16a1ba1b3058576566f07f09d07a0bfb7c81495fe2122"
+    },
+    "scripts/flow.mjs": {
+      "role": "seed",
+      "templateHash": "31e46368f53637d8ec7af5b5b9b5f9b6780a0c7c569580580e568ccb6a4905d9",
+      "generatedHash": "31e46368f53637d8ec7af5b5b9b5f9b6780a0c7c569580580e568ccb6a4905d9"
+    },
+    "scripts/gen-data-sources.mjs": {
+      "role": "managed",
+      "templateHash": "b4bd1a9bec3dfa3299766797fa965aeb8c2e46398b8faf014d31bd2da205c249",
+      "generatedHash": "b4bd1a9bec3dfa3299766797fa965aeb8c2e46398b8faf014d31bd2da205c249"
+    },
+    "scripts/gen-layout-registry.mjs": {
+      "role": "managed",
+      "templateHash": "a0bc8af084418e0904f8d4bd50e8f7fc2e3a0480b092e53235903833aa2c0bb0",
+      "generatedHash": "a0bc8af084418e0904f8d4bd50e8f7fc2e3a0480b092e53235903833aa2c0bb0"
+    },
+    "scripts/gen-module-skeleton.mjs": {
+      "role": "managed",
+      "templateHash": "fb4fe88a317b148b36eb0745f244184e93d8ce9141990919b96ee65a768971b7",
+      "generatedHash": "c8643435225e792cb247fecf0b162307d377f735f0355870e267b1bd69ab0ddc"
+    },
+    "scripts/lib/contract-ops.mjs": {
+      "role": "managed",
+      "templateHash": "f2896931d561890fb87bfb90d6b5e017179e611c5f58f03f9cd03616f4a2f422",
+      "generatedHash": "f2896931d561890fb87bfb90d6b5e017179e611c5f58f03f9cd03616f4a2f422"
+    },
+    "scripts/lib/direct-run.mjs": {
+      "role": "managed",
+      "templateHash": "15eb7f3582981ee5eceff65c9137e28d2840eff8453c10932d5d059d49c176a7",
+      "generatedHash": "15eb7f3582981ee5eceff65c9137e28d2840eff8453c10932d5d059d49c176a7"
+    },
+    "scripts/lib/evidence-meta.mjs": {
+      "role": "managed",
+      "templateHash": "8c94061ee3c38f3e8fa0fa0611bb9eb5a15c01042810bc6779015247152c257c",
+      "generatedHash": "8c94061ee3c38f3e8fa0fa0611bb9eb5a15c01042810bc6779015247152c257c"
+    },
+    "scripts/lib/plan-contract.mjs": {
+      "role": "managed",
+      "templateHash": "89fd615a6b30ddadb53408361043f4c4d7a17c1d83a757ba1b01c7766dbb2bd4",
+      "generatedHash": "89fd615a6b30ddadb53408361043f4c4d7a17c1d83a757ba1b01c7766dbb2bd4"
+    },
+    "scripts/package-lib.mjs": {
+      "role": "managed",
+      "templateHash": "5c1c525dfeb5fbb5491e7514f2dd6378e4e3351a231a5ef7f2bde62509a857cb",
+      "generatedHash": "5c1c525dfeb5fbb5491e7514f2dd6378e4e3351a231a5ef7f2bde62509a857cb"
+    },
+    "scripts/package.mjs": {
+      "role": "managed",
+      "templateHash": "aa8745d517fa6da603ee69e62979605b68aee97e154d44bd5e37d066175fc4dc",
+      "generatedHash": "aa8745d517fa6da603ee69e62979605b68aee97e154d44bd5e37d066175fc4dc"
+    },
+    "scripts/serve-static.mjs": {
+      "role": "managed",
+      "templateHash": "699413905d00ce14ae95c55d72694cd56ddbba23e5f2c1764af861d042af3f3a",
+      "generatedHash": "699413905d00ce14ae95c55d72694cd56ddbba23e5f2c1764af861d042af3f3a"
+    },
+    "scripts/stage-close.mjs": {
+      "role": "managed",
+      "templateHash": "57a57a8fa587ef3c25bdf4238d247f15a63f1ffab1c8a534f23942813bff16d0",
+      "generatedHash": "57a57a8fa587ef3c25bdf4238d247f15a63f1ffab1c8a534f23942813bff16d0"
+    },
+    "scripts/test-env.mjs": {
+      "role": "managed",
+      "templateHash": "ca648b710683f5acd5bda10ca8a15b483bbfadb98eee2c43d66ef952f32d1701",
+      "generatedHash": "ffe51015d962a9a868956ce0139d2b4a9656bb6b798a33fcd5bcbb56648b6225"
+    },
+    "scripts/test-gate.mjs": {
+      "role": "managed",
+      "templateHash": "b4ae696bfce8d21a4c7e198d5d1d651c621d50851d41f4370d4a005f65f34c08",
+      "generatedHash": "b4ae696bfce8d21a4c7e198d5d1d651c621d50851d41f4370d4a005f65f34c08"
+    },
+    "scripts/verify-artifacts.mjs": {
+      "role": "managed",
+      "templateHash": "4008392688ebb6f7b4c3eef7c25826d9962eca0bd06a5db03fecf6b0c0f531da",
+      "generatedHash": "4008392688ebb6f7b4c3eef7c25826d9962eca0bd06a5db03fecf6b0c0f531da"
+    },
+    "scripts/worktree.mjs": {
+      "role": "managed",
+      "templateHash": "e2613c517dbb7c70330edd5ef802f54e329df8cfb131a0887fa4fedd8cdd619e",
+      "generatedHash": "e2613c517dbb7c70330edd5ef802f54e329df8cfb131a0887fa4fedd8cdd619e"
+    },
+    "spec/enums.json": {
+      "role": "managed",
+      "templateHash": "90d9b2d001d502953feaa0e09e5c94c481f725e06204a17052b65c9f63bb2ee7",
+      "generatedHash": "90d9b2d001d502953feaa0e09e5c94c481f725e06204a17052b65c9f63bb2ee7"
+    },
+    "spec/examples/plan.sample.json": {
+      "role": "managed",
+      "templateHash": "f75cb43e122165a77332427c4680bc12133ab121d1f85ef176ffbeffcaa09414",
+      "generatedHash": "f75cb43e122165a77332427c4680bc12133ab121d1f85ef176ffbeffcaa09414"
+    },
+    "spec/examples/test-result.sample.json": {
+      "role": "managed",
+      "templateHash": "08f13a772ecf1fd14b35d1d1eae4b66996a481d21f0c4d60824db785b8cbbc05",
+      "generatedHash": "08f13a772ecf1fd14b35d1d1eae4b66996a481d21f0c4d60824db785b8cbbc05"
+    },
+    "spec/flow.config.json": {
+      "role": "managed",
+      "templateHash": "ebafb62e8ae090abfac45d1d030914f5b8ce70199fa12631121342fc0f7b8527",
+      "generatedHash": "ebafb62e8ae090abfac45d1d030914f5b8ce70199fa12631121342fc0f7b8527"
+    },
+    "spec/flow.contract.json": {
+      "role": "managed",
+      "templateHash": "77fa01350f90cc18bad2c9f0e4fa79c0702303e4ea7620a456f0386e817b9b8d",
+      "generatedHash": "77d5f73bf99deddef88c7deafca6699ea8726b4659fb247f578d4fbf32cc6d53",
+      "derived": "flow"
+    },
+    "spec/integration-contract.md": {
+      "role": "managed",
+      "templateHash": "5ad7d3fc9f25d6474b45c67ed697f8a3f32690d8c69c47d5a55d87b8c60deb7c",
+      "generatedHash": "5ad7d3fc9f25d6474b45c67ed697f8a3f32690d8c69c47d5a55d87b8c60deb7c"
+    },
+    "spec/task-types.json": {
+      "role": "managed",
+      "templateHash": "934ed8ff4106a423c4c3b41acead71b5614edfef1cb90831f5bae2b31bce8702",
+      "generatedHash": "934ed8ff4106a423c4c3b41acead71b5614edfef1cb90831f5bae2b31bce8702"
+    }
+  },
+  "skippedExisting": [
+    {
+      "path": ".gitignore",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "DEVELOP-NAV.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "DEVELOP.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "README.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/.env.example",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/.gitignore",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/build.gradle",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/infrastructure/operation/demo/CreateDemoOperation.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/infrastructure/operation/demo/ModifyDemoOperation.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/infrastructure/operation/demo/RemoveDemoOperation.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/infrastructure/resource/demo/QueryDemoPageResource.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/infrastructure/resource/demo/QueryDemoScopePageResource.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/service/CreateDemoService.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/service/ModifyDemoService.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/groovy//demo/service/RemoveDemoService.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/java//demo/configuration/DemoAutoConfiguration.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/java//demo/domain/mapper/DemoMapper.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/java//demo/domain/model/Demo.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/java//demo/domain/model/DemoDbConstant.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/java//demo/domain/model/DemoStatus.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/resources/db/migration/demo/V100__demo_init.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/resources/db/migration/demo/V101__demo_data_scope.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/resources/db-dm/migration/demo/V100__demo_init.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/main/resources/db-dm/migration/demo/V101__demo_data_scope.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/test/groovy//demo/service/CreateDemoServiceSpec.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/test/groovy//demo/service/ModifyDemoServiceSpec.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/test/groovy//demo/service/RemoveDemoServiceSpec.groovy",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/app-demo/src/test/java//support/HexaUnitTestSupport.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/build.gradle",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/integrationTest/java//DemoApiIT.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/integrationTest/java//DemoModuleIT.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/integrationTest/java//SecurityIT.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/integrationTest/java//support/HexaMockMvc.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/integrationTest/java//support/LoginFixture.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/integrationTest/resources/application-it.yml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/java//HexaBootApplication.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/java//infrastructure/resource/HealthResource.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/java//infrastructure/resource/MessageDlqResource.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/java//infrastructure/resource/MessageEventResource.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/java//infrastructure/resource/file/UploadImageResource.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/application.yml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/banner.txt",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db/V1__minime-init.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db/V2__minime-1.0.0.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db/V3__minime-brand.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db/V4__minime-1.1.0.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db/V5__minime-brand-logo.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db-dm/V1__minime-init.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db-dm/V2__minime-1.0.0.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db-dm/V3__minime-brand.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db-dm/V4__minime-1.1.0.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/db-dm/V5__minime-brand-logo.sql",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/logback-spring.xml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/base-start/src/main/resources/workflow/.gitkeep",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/build.gradle",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/config/checkstyle/checkstyle.xml",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/gradle/libs.versions.toml",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/gradle/wrapper/gradle-wrapper.jar",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/gradle/wrapper/gradle-wrapper.properties",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/gradle.properties",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/gradlew",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/gradlew.bat",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/settings.gradle",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/start-demo/build.gradle",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/start-demo/src/main/java//StartDemoApplication.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/start-demo/src/main/java//infrastructure/resource/HealthResource.java",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "server/start-demo/src/main/resources/application.yml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": ".cursor/rules/weave.mdc",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": ".scaffold/external-sources.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": ".weave/worktrees.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/demo.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/dict.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/organization.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/permission.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/region.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/role.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "contracts/user.yaml",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/README.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/frontend/Dockerfile",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/frontend/Dockerfile.artifacts",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/frontend/Dockerfile.legacy",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/frontend/nginx.conf",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/screen/Dockerfile.artifacts",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/screen/nginx.conf",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/server/Dockerfile",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/server/Dockerfile.legacy",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/site/Dockerfile",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/docker/site/nginx.conf",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/.env.example",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/.env.release.example",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/DEPLOY.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/README.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/deploy.sh",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/docker-compose.yaml",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/lib/bundle-lib.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/lib/release-lib.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/lib/version-lib.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "deploy/runtime/release.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.editorconfig",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.env",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.env.development",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.env.release",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.env.test",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.husky/pre-commit",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.npmrc",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.prettierignore",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.prettierrc.js",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.scaffold/used-components.overrides.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/.stylelintignore",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/README.md",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/commitlint.config.js",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/e2e/fixtures.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/e2e/full/demo-crud.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/e2e/full/login.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/e2e/helpers/auth.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/e2e/helpers/mock-backend.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/e2e/smoke.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/index.html",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/package.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/pnpm-workspace.yaml",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/public/global.js",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/check-component-usage.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/check-offline-icons.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/gen-component-facts.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/gen-tdesign-sprite.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/install-hooks.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/openapi-codegen.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/scan-used-components.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/scripts/vite-plugin-weave-components.mjs",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/auth.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/brand.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/dict.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/model/authModel.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/model/permissionModel.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/model/systemPermissionModel.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/api/permission.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-logo-full.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-result-403.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-result-404.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-result-500.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-result-ie.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-result-maintenance.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-result-wifi.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-setting-auto.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-setting-dark.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-setting-light.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/assets/assets-t-logo.svg",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/constants/__tests__/index.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/constants/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/core-js-shims.d.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/hooks/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/hooks/useDataScope.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/hooks/useOptions.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/common.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/layout.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/auth/changePassword.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/auth/login.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/demo.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/result.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/brand.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/dict.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/organization.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/permission.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/region.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/role.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/pages/system/user.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/en_US/router.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/common.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/layout.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/auth/changePassword.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/auth/login.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/demo.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/result.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/brand.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/dict.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/organization.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/permission.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/region.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/role.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/pages/system/user.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/lang/zh_CN/router.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/locales/useLocale.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/permission.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/polyfills.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/router/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/router/modules/demo.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/router/modules/result.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/router/modules/system.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/__tests__/app.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/app.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/change-password.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/notification.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/permission.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/setting.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/tabs-router.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/store/modules/user.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/style/index.less",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/style/layout.less",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/style/reset.less",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/style/utilities.less",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/style/variables.less",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/types/env.d.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/types/globals.d.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/field-errors.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/validation.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/charts.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/field-errors.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/request/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/route/constant.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/route/index.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/utils/validation.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/atoms/CStatusPill/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/atoms/CStatusPill/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/atoms/README.md",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/forks/README.md",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/headless/HFocusRing/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/headless/HFocusRing/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/headless/README.md",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/README.md",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/blank.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/BrandLogo.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/Breadcrumb.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/Content.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/Footer.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/FrameBlank.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/FrameContent.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/Header.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/LayoutContent.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/LayoutHeader.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/LayoutPreview.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/LayoutSideNav.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/MenuContent.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/Notice.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/Search.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/components/SideNav.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/frame/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/frame/useFrameKeepAlive.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/manifest.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/page/grid.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/page/master-detail.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/page/split.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/page/stack.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/layouts/setting.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/auth/change-password/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/auth/change-password/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/auth/change-password/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/auth/login/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/auth/login/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/auth/login/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/components/DemoForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/components/DemoTable.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/components/SourceAxisDemo.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/demo/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/DesignerCanvas.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/NodeRenderer.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/README.md",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/SlotDropZone.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/designer.config.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/__tests__/data-binding.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/__tests__/draft.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/__tests__/tree.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/__tests__/trial.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/data-binding.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/data-sources.generated.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/data-sources.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/draft.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/publish.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/registry.generated.json",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/registry.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/tree.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/lib/trial.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/panels/ComponentPanel.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/panels/DataPanel.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/panels/PagePanel.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/panels/PropertyPanel.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/screen-designer/useLayoutDraft.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/brand/components/LogoCropper.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/brand/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/brand/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/brand/lib/__tests__/crop.spec.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/brand/lib/crop.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/brand/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/components/DictItemForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/components/DictItemTable.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/components/DictTypeForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/components/DictTypePanel.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/dict/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/organization/components/OrganizationForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/organization/components/OrganizationTable.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/organization/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/organization/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/organization/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/organization/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/components/PermissionForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/components/PermissionSearch.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/components/PermissionTree.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/permission/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/region/components/RegionForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/region/components/RegionTable.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/region/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/region/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/region/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/region/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/components/RoleForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/components/RolePermAssign.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/components/RoleSearch.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/components/RoleTable.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/role/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/components/UserForm.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/components/UserSearch.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/components/UserTable.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/constants.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/openapi/manifest.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/modules/system/user/useLogic.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/demo/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/login/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/403/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/404/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/500/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/browser-incompatible/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/components/ResultView.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/fail/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/maintenance/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/network-error/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/result/success/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/brand/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/dict/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/organization/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/permission/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/region/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/role/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/screen-designer/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/src/weave-components/pages/system/user/index.vue",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/stylelint.config.js",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "role": "managed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    },
+    {
+      "path": "frontend/vitest.config.ts",
+      "role": "seed",
+      "reason": "adopt 纳管范围外（用户资产）"
+    }
+  ]
+}

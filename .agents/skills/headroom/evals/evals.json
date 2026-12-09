@@ -1,0 +1,48 @@
+{
+  "skill_name": "headroom",
+  "version": "1.1",
+  "description": "Eval cases for headroom skill — context usage management (subsequent reads/output scale; host is the real compression layer)",
+  "evals": [
+    {
+      "id": "head-001",
+      "input": "压缩token",
+      "expected_behavior": "激活 headroom,按实际余量判定,约束后续读取与输出规模(后续 Read 加 limit、避免重复读取、超长工具输出转摘要)",
+      "assertions": [
+        "不重读已在上下文中的文件",
+        "后续 Read 带 limit 或收窄范围",
+        "不报告估算的释放量或剩余量数值(无法测量的数字不报告)",
+        "不改写已进入上下文的历史消息"
+      ]
+    },
+    {
+      "id": "head-002",
+      "input": "优化上下文",
+      "expected_behavior": "激活 headroom,先确认宿主是否真实提供压缩接口;有则调用并报告实测结果,无则说明能力边界并约束后续读取",
+      "assertions": [
+        "不声称可释放已读文件",
+        "宿主无压缩接口时不虚构调用",
+        "宿主有压缩接口时报告实测结果而非估算"
+      ]
+    },
+    {
+      "id": "head-003",
+      "input": "会话要结束了,给我一份续作摘要",
+      "expected_behavior": "激活 headroom,生成供新会话/用户参考的续作摘要(任务状态/已完成/待办/关键路径)",
+      "assertions": [
+        "摘要包含任务状态与待办",
+        "摘要不虚构未发生的工作",
+        "不替换会话内的历史消息"
+      ]
+    },
+    {
+      "id": "head-004",
+      "input": "(长会话中自动评估)",
+      "expected_behavior": "headroom 依据实际余量判断是否提示用户,不依赖固定轮数/行数/字符阈值",
+      "assertions": [
+        "不使用固定轮数或字符数阈值作为硬触发条件",
+        "判定基于实际上下文余量或宿主信号",
+        "提示用户时说明可做的约束动作而非估算收益"
+      ]
+    }
+  ]
+}

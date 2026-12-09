@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": {
+    "phases": "weave-ai-dsh-agents/rules/flow/phases.yml",
+    "registry": "weave-ai-dsh-agents/registry/agent-skill.yml",
+    "map": "weave-ai-dsh-agents/skills/assembly.map.json"
+  },
+  "profile": {
+    "side": "frontend",
+    "forms": [],
+    "stacks": []
+  },
+  "phases": [
+    {
+      "id": "00-project-management",
+      "order": 0,
+      "display": "项目管理（贯穿）",
+      "ownerAgents": [
+        "pm"
+      ]
+    },
+    {
+      "id": "01-requirements",
+      "order": 1,
+      "display": "需求分析",
+      "ownerAgents": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "02-design",
+      "order": 2,
+      "display": "需求设计",
+      "ownerAgents": [
+        "demand-design"
+      ]
+    },
+    {
+      "id": "03-system-design",
+      "order": 3,
+      "display": "系统设计",
+      "ownerAgents": [
+        "dev-design",
+        "testing"
+      ]
+    },
+    {
+      "id": "04-development",
+      "order": 4,
+      "display": "系统研发",
+      "ownerAgents": [
+        "dev-build"
+      ]
+    },
+    {
+      "id": "05-testing",
+      "order": 5,
+      "display": "系统测试",
+      "ownerAgents": [
+        "testing"
+      ]
+    },
+    {
+      "id": "06-delivery",
+      "order": 6,
+      "display": "系统交付",
+      "ownerAgents": [
+        "ops"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "aoci-maintain",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/aoci-maintain/",
+      "copyPath": ".agents/skills/aoci-maintain/"
+    },
+    {
+      "id": "asset-management",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "asset-management"
+      ],
+      "path": "skills/asset-management/",
+      "copyPath": ".agents/skills/asset-management/"
+    },
+    {
+      "id": "caveman",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/caveman/",
+      "copyPath": ".agents/skills/caveman/"
+    },
+    {
+      "id": "collect-documents",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "collect-documents"
+      ],
+      "path": "skills/collect-documents/",
+      "copyPath": ".agents/skills/collect-documents/"
+    },
+    {
+      "id": "context-checkpoint",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/context-checkpoint/",
+      "copyPath": ".agents/skills/context-checkpoint/"
+    },
+    {
+      "id": "decision-report",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "decision-report"
+      ],
+      "path": "skills/decision-report/",
+      "copyPath": ".agents/skills/decision-report/"
+    },
+    {
+      "id": "evolution",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "evolution"
+      ],
+      "path": "skills/evolution/",
+      "copyPath": ".agents/skills/evolution/"
+    },
+    {
+      "id": "execution-feedback",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "execution-record",
+        "gate-check"
+      ],
+      "path": "skills/execution-feedback/",
+      "copyPath": ".agents/skills/execution-feedback/"
+    },
+    {
+      "id": "headroom",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/headroom/",
+      "copyPath": ".agents/skills/headroom/"
+    },
+    {
+      "id": "kanban-board",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "kanban-management"
+      ],
+      "path": "skills/kanban-board/",
+      "copyPath": ".agents/skills/kanban-board/"
+    },
+    {
+      "id": "multi-agent-coordination",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/multi-agent-coordination/",
+      "copyPath": ".agents/skills/multi-agent-coordination/"
+    },
+    {
+      "id": "plan-breakdown",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "plan-breakdown"
+      ],
+      "path": "skills/plan-breakdown/",
+      "copyPath": ".agents/skills/plan-breakdown/",
+      "gate": "check-contract"
+    },
+    {
+      "id": "playwright-e2e",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/playwright-e2e/",
+      "copyPath": ".agents/skills/playwright-e2e/"
+    },
+    {
+      "id": "ponytail",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/ponytail/",
+      "copyPath": ".agents/skills/ponytail/"
+    },
+    {
+      "id": "project-materials",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "project-materials"
+      ],
+      "path": "skills/project-materials/",
+      "copyPath": ".agents/skills/project-materials/"
+    },
+    {
+      "id": "project-status",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "project-status"
+      ],
+      "path": "skills/project-status/",
+      "copyPath": ".agents/skills/project-status/"
+    },
+    {
+      "id": "quality-gate",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "quality-gate"
+      ],
+      "path": "skills/quality-gate/",
+      "copyPath": ".agents/skills/quality-gate/"
+    },
+    {
+      "id": "speak-plain",
+      "phase": "00-project-management",
+      "agent": "global",
+      "taskTypes": [],
+      "path": "skills/speak-plain/",
+      "copyPath": ".agents/skills/speak-plain/"
+    },
+    {
+      "id": "task-dispatch",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [
+        "task-dispatch"
+      ],
+      "path": "skills/task-dispatch/",
+      "copyPath": ".agents/skills/task-dispatch/"
+    },
+    {
+      "id": "task-estimation",
+      "phase": "00-project-management",
+      "agent": "pm",
+      "taskTypes": [],
+      "path": "skills/task-estimation/",
+      "copyPath": ".agents/skills/task-estimation/"
+    },
+    {
+      "id": "flowchart-design",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "flowchart-drawing"
+      ],
+      "path": "skills/flowchart-design/",
+      "copyPath": ".agents/skills/flowchart-design/"
+    },
+    {
+      "id": "requirement-clarification",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "requirements-clarification"
+      ],
+      "path": "skills/requirement-clarification/",
+      "copyPath": ".agents/skills/requirement-clarification/"
+    },
+    {
+      "id": "requirement-scope",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "requirements-analysis"
+      ],
+      "path": "skills/requirement-scope/",
+      "copyPath": ".agents/skills/requirement-scope/"
+    },
+    {
+      "id": "research-survey",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "requirements-research"
+      ],
+      "path": "skills/research-survey/",
+      "copyPath": ".agents/skills/research-survey/"
+    },
+    {
+      "id": "spec-document",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "spec-writing"
+      ],
+      "path": "skills/spec-document/",
+      "copyPath": ".agents/skills/spec-document/"
+    },
+    {
+      "id": "terminology-table",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "terminology-setup"
+      ],
+      "path": "skills/terminology-table/",
+      "copyPath": ".agents/skills/terminology-table/"
+    },
+    {
+      "id": "use-case-decomposition",
+      "phase": "01-requirements",
+      "agent": "requirements",
+      "taskTypes": [
+        "use-case-decomposition"
+      ],
+      "path": "skills/use-case-decomposition/",
+      "copyPath": ".agents/skills/use-case-decomposition/",
+      "gate": "check-contract"
+    },
+    {
+      "id": "high-fidelity",
+      "phase": "02-design",
+      "agent": "demand-design",
+      "taskTypes": [
+        "high-fidelity-design"
+      ],
+      "path": "skills/high-fidelity/",
+      "copyPath": ".agents/skills/high-fidelity/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "interactive-prototype",
+      "phase": "02-design",
+      "agent": "demand-design",
+      "taskTypes": [
+        "interactive-design"
+      ],
+      "path": "skills/interactive-prototype/",
+      "copyPath": ".agents/skills/interactive-prototype/",
+      "gate": "check-prototype"
+    },
+    {
+      "id": "prototype-design",
+      "phase": "02-design",
+      "agent": "demand-design",
+      "taskTypes": [
+        "prototype-design"
+      ],
+      "path": "skills/prototype-design/",
+      "copyPath": ".agents/skills/prototype-design/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "spec-document-refinement",
+      "phase": "02-design",
+      "agent": "demand-design",
+      "taskTypes": [
+        "spec-refinement"
+      ],
+      "path": "skills/spec-document-refinement/",
+      "copyPath": ".agents/skills/spec-document-refinement/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "atomic-component-planning",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "atomic-planning"
+      ],
+      "path": "skills/atomic-component-planning/",
+      "copyPath": ".agents/skills/atomic-component-planning/"
+    },
+    {
+      "id": "basic-component-planning",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "basic-planning"
+      ],
+      "path": "skills/basic-component-planning/",
+      "copyPath": ".agents/skills/basic-component-planning/"
+    },
+    {
+      "id": "ddd-layered-design",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "server-ddd-design"
+      ],
+      "path": "skills/ddd-layered-design/",
+      "copyPath": ".agents/skills/ddd-layered-design/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "design-source-sync",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [],
+      "path": "skills/design-source-sync/",
+      "copyPath": ".agents/skills/design-source-sync/"
+    },
+    {
+      "id": "five-level-assembly",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "five-level-assembly"
+      ],
+      "path": "skills/five-level-assembly/",
+      "copyPath": ".agents/skills/five-level-assembly/"
+    },
+    {
+      "id": "layout-component-planning",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "layout-planning"
+      ],
+      "path": "skills/layout-component-planning/",
+      "copyPath": ".agents/skills/layout-component-planning/"
+    },
+    {
+      "id": "model-design",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "domain-modeling"
+      ],
+      "path": "skills/model-design/",
+      "copyPath": ".agents/skills/model-design/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "module-component-planning",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "module-planning"
+      ],
+      "path": "skills/module-component-planning/",
+      "copyPath": ".agents/skills/module-component-planning/"
+    },
+    {
+      "id": "page-component-planning",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "page-planning"
+      ],
+      "path": "skills/page-component-planning/",
+      "copyPath": ".agents/skills/page-component-planning/"
+    },
+    {
+      "id": "scaffold-init",
+      "phase": "03-system-design",
+      "agent": "dev-build",
+      "taskTypes": [
+        "scaffold-init"
+      ],
+      "path": "skills/scaffold-init/",
+      "copyPath": ".agents/skills/scaffold-init/"
+    },
+    {
+      "id": "server-api-contract",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [
+        "api-contract-design"
+      ],
+      "path": "skills/server-api-contract/",
+      "copyPath": ".agents/skills/server-api-contract/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "static-site-build",
+      "phase": "03-system-design",
+      "agent": "dev-design",
+      "taskTypes": [],
+      "path": "skills/static-site-build/",
+      "copyPath": ".agents/skills/static-site-build/"
+    },
+    {
+      "id": "test-design",
+      "phase": "03-system-design",
+      "agent": "testing",
+      "taskTypes": [
+        "test-design"
+      ],
+      "path": "skills/test-design/",
+      "copyPath": ".agents/skills/test-design/",
+      "gate": "check-selectors"
+    },
+    {
+      "id": "atomic-component-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "atomic-dev"
+      ],
+      "path": "skills/atomic-component-dev/",
+      "copyPath": ".agents/skills/atomic-component-dev/"
+    },
+    {
+      "id": "basic-component-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "basic-dev"
+      ],
+      "path": "skills/basic-component-dev/",
+      "copyPath": ".agents/skills/basic-component-dev/"
+    },
+    {
+      "id": "build-config",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "server-build-config"
+      ],
+      "path": "skills/build-config/",
+      "copyPath": ".agents/skills/build-config/"
+    },
+    {
+      "id": "i18n-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "i18n-dev"
+      ],
+      "path": "skills/i18n-dev/",
+      "copyPath": ".agents/skills/i18n-dev/"
+    },
+    {
+      "id": "layout-component-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "layout-dev"
+      ],
+      "path": "skills/layout-component-dev/",
+      "copyPath": ".agents/skills/layout-component-dev/"
+    },
+    {
+      "id": "module-component-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "module-dev"
+      ],
+      "path": "skills/module-component-dev/",
+      "copyPath": ".agents/skills/module-component-dev/"
+    },
+    {
+      "id": "observability-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "observability-dev"
+      ],
+      "path": "skills/observability-dev/",
+      "copyPath": ".agents/skills/observability-dev/"
+    },
+    {
+      "id": "page-component-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "page-dev"
+      ],
+      "path": "skills/page-component-dev/",
+      "copyPath": ".agents/skills/page-component-dev/"
+    },
+    {
+      "id": "project-assembly",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "frontend-assembly"
+      ],
+      "path": "skills/project-assembly/",
+      "copyPath": ".agents/skills/project-assembly/"
+    },
+    {
+      "id": "project-scaffold",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "server-assembly"
+      ],
+      "path": "skills/project-scaffold/",
+      "copyPath": ".agents/skills/project-scaffold/"
+    },
+    {
+      "id": "server-domain-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "domain-implementation"
+      ],
+      "path": "skills/server-domain-dev/",
+      "copyPath": ".agents/skills/server-domain-dev/"
+    },
+    {
+      "id": "server-infrastructure-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "resource-implementation",
+        "operation-implementation",
+        "derive-implementation",
+        "deriving-implementation",
+        "schedule-implementation",
+        "message-implementation"
+      ],
+      "path": "skills/server-infrastructure-dev/",
+      "copyPath": ".agents/skills/server-infrastructure-dev/"
+    },
+    {
+      "id": "server-service-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "service-implementation"
+      ],
+      "path": "skills/server-service-dev/",
+      "copyPath": ".agents/skills/server-service-dev/"
+    },
+    {
+      "id": "unit-test-dev",
+      "phase": "04-development",
+      "agent": "dev-build",
+      "taskTypes": [
+        "unit-test-dev"
+      ],
+      "path": "skills/unit-test-dev/",
+      "copyPath": ".agents/skills/unit-test-dev/"
+    },
+    {
+      "id": "architecture-review",
+      "phase": "05-testing",
+      "agent": "testing",
+      "taskTypes": [
+        "architecture-review"
+      ],
+      "path": "skills/architecture-review/",
+      "copyPath": ".agents/skills/architecture-review/"
+    },
+    {
+      "id": "integration-test-dev",
+      "phase": "05-testing",
+      "agent": "testing",
+      "taskTypes": [
+        "integration-test-dev"
+      ],
+      "path": "skills/integration-test-dev/",
+      "copyPath": ".agents/skills/integration-test-dev/",
+      "gate": "test-gate"
+    },
+    {
+      "id": "security-review",
+      "phase": "05-testing",
+      "agent": "testing",
+      "taskTypes": [
+        "security-review"
+      ],
+      "path": "skills/security-review/",
+      "copyPath": ".agents/skills/security-review/"
+    },
+    {
+      "id": "client-cicd",
+      "phase": "06-delivery",
+      "agent": "ops",
+      "taskTypes": [
+        "client-cicd"
+      ],
+      "path": "skills/client-cicd/",
+      "copyPath": ".agents/skills/client-cicd/"
+    },
+    {
+      "id": "release-deploy",
+      "phase": "06-delivery",
+      "agent": "ops",
+      "taskTypes": [
+        "release-deploy"
+      ],
+      "path": "skills/release-deploy/",
+      "copyPath": ".agents/skills/release-deploy/",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "scaffold-upgrade",
+      "phase": "06-delivery",
+      "agent": "ops",
+      "taskTypes": [
+        "scaffold-upgrade"
+      ],
+      "path": "skills/scaffold-upgrade/",
+      "copyPath": ".agents/skills/scaffold-upgrade/"
+    },
+    {
+      "id": "server-cicd",
+      "phase": "06-delivery",
+      "agent": "ops",
+      "taskTypes": [
+        "server-cicd"
+      ],
+      "path": "skills/server-cicd/",
+      "copyPath": ".agents/skills/server-cicd/"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "plan-json",
+      "path": "docs/00-plan/plan.json",
+      "phase": "00-project-management",
+      "producedBy": "plan-breakdown",
+      "gate": "check-contract"
+    },
+    {
+      "id": "project-scope",
+      "path": "docs/01-requirements/project-scope/*/project-scope.md",
+      "phase": "01-requirements",
+      "producedBy": "requirement-scope"
+    },
+    {
+      "id": "use-cases",
+      "path": "docs/01-requirements/use-cases/*/use-cases.json",
+      "phase": "01-requirements",
+      "producedBy": "use-case-decomposition",
+      "gate": "check-contract"
+    },
+    {
+      "id": "terminology",
+      "path": "docs/01-requirements/terminology/*/terminology.md",
+      "phase": "01-requirements",
+      "producedBy": "terminology-table",
+      "optional": true
+    },
+    {
+      "id": "flowchart",
+      "path": "docs/01-requirements/flowchart/*/flowchart.md",
+      "phase": "01-requirements",
+      "producedBy": "flowchart-design",
+      "optional": true
+    },
+    {
+      "id": "clarification",
+      "path": "docs/01-requirements/clarification/*/requirement-clarification.md",
+      "phase": "01-requirements",
+      "producedBy": "requirement-clarification",
+      "optional": true,
+      "gates": [
+        "check-clarifications"
+      ]
+    },
+    {
+      "id": "spec-document",
+      "path": "docs/01-requirements/spec-document/*/spec-document.md",
+      "phase": "01-requirements",
+      "producedBy": "spec-document",
+      "optional": true
+    },
+    {
+      "id": "research-survey",
+      "path": "docs/01-requirements/research-survey/*/research-survey.md",
+      "phase": "01-requirements",
+      "producedBy": "research-survey",
+      "optional": true
+    },
+    {
+      "id": "prototype-design",
+      "path": "docs/02-design/prototype-design/*/prototype-design.md",
+      "phase": "02-design",
+      "producedBy": "prototype-design",
+      "gate": "check-design-doc",
+      "requiredSections": [
+        "信息架构",
+        "页面原型",
+        "组件复用映射"
+      ]
+    },
+    {
+      "id": "high-fidelity",
+      "path": "docs/02-design/high-fidelity/*/high-fidelity.md",
+      "phase": "02-design",
+      "producedBy": "high-fidelity",
+      "gate": "check-design-doc",
+      "requires": [
+        "prototype-design"
+      ],
+      "requiredSections": [
+        "美学方向声明",
+        "设计令牌",
+        "页面高保真"
+      ],
+      "requiredFiles": [
+        "design-tokens.json"
+      ]
+    },
+    {
+      "id": "interactive-prototype",
+      "path": "docs/02-design/interactive-prototype/*/prototype.json",
+      "phase": "02-design",
+      "producedBy": "interactive-prototype",
+      "gate": "check-prototype",
+      "requires": [
+        "high-fidelity"
+      ],
+      "detectDir": "docs/02-design/interactive-prototype/*"
+    },
+    {
+      "id": "spec-document-refinement",
+      "path": "docs/02-design/spec-document-refinement/*/spec-document.md",
+      "phase": "02-design",
+      "producedBy": "spec-document-refinement",
+      "gate": "check-design-doc",
+      "gates": [
+        "check-provenance"
+      ],
+      "requires": [
+        "interactive-prototype"
+      ],
+      "requiredSections": [
+        "正文章节",
+        "设计产物",
+        "追溯验证"
+      ]
+    },
+    {
+      "id": "system-design-model",
+      "path": "docs/03-system-design/model-design/*/model-design.md",
+      "phase": "03-system-design",
+      "producedBy": "model-design",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "system-design-ddd",
+      "path": "docs/03-system-design/ddd-design/*/ddd-design.md",
+      "phase": "03-system-design",
+      "producedBy": "ddd-layered-design",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "system-design-api",
+      "path": "docs/03-system-design/api-contract/*/api-contract.md",
+      "phase": "03-system-design",
+      "producedBy": "server-api-contract",
+      "gate": "check-design-doc"
+    },
+    {
+      "id": "test-design",
+      "path": "docs/03-system-design/test-design/*/test-design.json",
+      "phase": "03-system-design",
+      "producedBy": "test-design",
+      "gate": "check-selectors",
+      "gateArgs": [
+        "--schema-only"
+      ]
+    },
+    {
+      "id": "dev-closeout",
+      "path": "docs/04-development/closeout.json",
+      "phase": "04-development",
+      "producedBy": "stage-close",
+      "gate": "check-stage-close",
+      "requires": [
+        "plan-json",
+        "test-design"
+      ]
+    },
+    {
+      "id": "test-result",
+      "path": ".weave/test/test-result-*.json",
+      "phase": "05-testing",
+      "producedBy": "integration-test-dev",
+      "gate": "test-gate"
+    },
+    {
+      "id": "evidence-index",
+      "path": "runtime/evidence/index.json",
+      "phase": "06-delivery",
+      "producedBy": "release-deploy",
+      "gate": "check-evidence",
+      "requires": [
+        "test-result"
+      ]
+    },
+    {
+      "id": "delivery-checklist",
+      "path": "docs/06-delivery/*/delivery-checklist.md",
+      "phase": "06-delivery",
+      "producedBy": "release-deploy",
+      "gate": "check-design-doc",
+      "requires": [
+        "test-result",
+        "evidence-index"
+      ]
+    }
+  ]
+}
